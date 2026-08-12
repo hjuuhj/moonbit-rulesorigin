@@ -16,6 +16,7 @@ moon fmt --check
 moon check --target all --deny-warn
 moon test --target all --deny-warn
 moon info
+& "$PSScriptRoot/normalize_generated_interfaces.ps1"
 git diff --exit-code
 
 Write-Output "RulesOrigin acceptance checks passed."

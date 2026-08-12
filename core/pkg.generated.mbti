@@ -122,4 +122,3 @@ pub fn SupplierDeclaration::new(id~ : String, supplier~ : String, material_id~ :
 // Type aliases
 
 // Traits
-

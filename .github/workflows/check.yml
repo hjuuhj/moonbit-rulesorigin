@@ -47,6 +47,7 @@ jobs:
         run: |
           moon fmt --check
           moon info
+          ./scripts/normalize_generated_interfaces.ps1
           git diff --exit-code
 
       - name: Check all targets

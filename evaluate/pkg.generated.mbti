@@ -91,4 +91,3 @@ pub(all) enum RuleStatus {
 // Type aliases
 
 // Traits
-

@@ -69,4 +69,3 @@ pub fn TariffShiftRule::new(kind~ : TariffShiftKind) -> Self
 // Type aliases
 
 // Traits
-
