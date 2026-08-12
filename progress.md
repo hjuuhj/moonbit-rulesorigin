@@ -9,4 +9,12 @@
 - User confirmed the first-release boundary: typed library plus JSON/JSONL CLI, no network/OCR/database.
 - User approved the recommended typed-domain-model architecture, rule semantics, and data-flow/CLI/test design.
 - Wrote and self-reviewed `docs/superpowers/specs/2026-08-12-moonbit-rulesorigin-design.md`.
-- Next: user reviews the written design document; after approval, create the implementation plan.
+- User approved the written design and instructed direct execution.
+- Wrote `docs/superpowers/plans/2026-08-12-moonbit-rulesorigin-implementation.md`.
+- Added the minimum MoonBit module/package scaffold without production types.
+- The first RED run correctly reached the project layer; it failed because the new module was not yet present. Re-running now should isolate the missing public API failure.
+- Core model GREEN: `moon check --deny-warn`, `moon test --deny-warn` (3/3), `moon info`, and formatting completed successfully.
+- Committed `dfd4c59 chore: initialize rules origin module` and `39857ac feat(core): add origin facts and evidence model`.
+- Started BOM graph RED tests for valid topology, missing references, and cycles.
+- Implemented `Bom`, `BomEdge`, and typed graph diagnostics; next verification is `moon fmt` plus `moon test evaluate --deny-warn`.
+- `moon ide doc` confirmed current replacements: `Map::default`, `Array::rev`, and `!expr`; applying these instead of deprecated APIs.
