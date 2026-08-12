@@ -16,6 +16,8 @@ MoonBit 原产地与供应链累积判定引擎。它把商品、材料、供应
 - 证据链：每个材料返回状态、主体和说明，缺失事实单独列出。
 - 结构化 JSON 输入与 JSONL 批处理输出。
 
+CLI 参数、退出码和 shell 适配说明见 [`docs/api/cli-contract.md`](docs/api/cli-contract.md)。当前跨目标测试矩阵为 21/21。
+
 ## Quick start
 
 需要最新版 MoonBit 工具链。当前仓库开发验证版本记录在 CI 中。

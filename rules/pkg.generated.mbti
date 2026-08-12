@@ -52,7 +52,7 @@ pub(all) struct RvcRule {
   threshold_basis_points : Int
 }
 pub fn RvcRule::new(id~ : String, formula~ : RvcFormula, threshold_basis_points~ : Int) -> Self raise @core.InputError
-pub fn RvcRule::passes(Self, originating_units~ : Int, total_units~ : Int) -> Bool raise @core.InputError
+pub fn RvcRule::passes(Self, originating_units~ : Int, total_units~ : Int, non_originating_units? : Int?) -> Bool raise @core.InputError
 
 pub(all) enum TariffShiftKind {
   Ctc
