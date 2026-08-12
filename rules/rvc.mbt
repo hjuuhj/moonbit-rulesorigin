@@ -32,6 +32,7 @@ pub fn RvcRule::passes(
   self : RvcRule,
   originating_units~ : Int,
   total_units~ : Int,
+  non_originating_units? : Int? = None,
 ) -> Bool raise @core.InputError {
   if originating_units < 0 ||
     total_units <= 0 ||
@@ -39,7 +40,13 @@ pub fn RvcRule::passes(
     raise @core.InputError::NegativeValue("rvc inputs")
   }
   let numerator = match self.formula {
-    BuildDown => originating_units
+    BuildDown => {
+      let non_originating = match non_originating_units {
+        Some(value) => value
+        None => total_units - originating_units
+      }
+      total_units - non_originating
+    }
     BuildUp => originating_units
   }
   numerator * 10000 / total_units >= self.threshold_basis_points

@@ -29,6 +29,29 @@ test "rvc passes exactly at the integer threshold" {
 }
 
 ///|
+test "build-down uses non-originating value when supplied" {
+  let build_down = @rules.RvcRule::new(
+    id="rvc-down-supplier-value",
+    formula=@rules.RvcFormula::BuildDown,
+    threshold_basis_points=6000,
+  )
+  assert_true(
+    build_down.passes(
+      originating_units=1000,
+      total_units=10000,
+      non_originating_units=Some(4000),
+    ),
+  )
+  assert_false(
+    build_down.passes(
+      originating_units=1000,
+      total_units=10000,
+      non_originating_units=Some(4001),
+    ),
+  )
+}
+
+///|
 test "accumulation requires a member region" {
   let policy = @rules.AccumulationPolicy::new(
     mode=@core.AccumulationMode::Regional,

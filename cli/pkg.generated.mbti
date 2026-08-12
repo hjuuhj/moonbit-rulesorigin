@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hjuuhj/moonbit-rulesorigin/cli"
+
+// Values
+pub fn run(Array[String]) -> CommandResult
+
+// Errors
+
+// Types and methods
+pub(all) struct CommandResult {
+  exit_code : Int
+  stdout : String
+  stderr : String
+}
+
+// Type aliases
+
+// Traits
+

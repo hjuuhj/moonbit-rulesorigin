@@ -28,3 +28,5 @@
 - Added the JSON/JSONL CLI, native executable entry, example document, competition proposal, domain semantics, source attribution, self-audit, contribution guide, changelog, and cross-platform CI.
 - Acceptance debugging found Windows command-line quoting strips JSON object quotes; added a deterministic `--demo` executable smoke path while retaining JSON/JSONL codec and CLI tests for structured input.
 - Current full verification reaches 18/18 tests on wasm, wasm-gc, JS, and native, with all-target check/build, `moon fmt --check`, generated-interface diff, and acceptance smoke test passing.
+- RVC review found Build-down and Build-up had shared one input path; added optional explicit non-originating value support and a 4-case rules boundary test.
+- Added evidence provenance and invalid-input boundary tests; the full matrix now passes 21/21 on wasm, wasm-gc, JS, and native.
