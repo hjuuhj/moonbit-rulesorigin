@@ -10,13 +10,24 @@ pub(all) struct BomEdge {
 pub(all) struct Bom {
   root : String
   mut nodes : Map[String, String]
+  mut products : Map[String, @core.Product]
+  mut materials : Map[String, @core.MaterialNode]
+  mut processes : Map[String, @core.ProcessStep]
   mut edges : Array[BomEdge]
   order : Array[String]
 }
 
 ///|
 pub fn Bom::new(root~ : String) -> Bom {
-  { root, nodes: Map::default(), edges: [], order: [] }
+  {
+    root,
+    nodes: Map::default(),
+    products: Map::default(),
+    materials: Map::default(),
+    processes: Map::default(),
+    edges: [],
+    order: [],
+  }
 }
 
 ///|
@@ -25,6 +36,7 @@ pub fn Bom::add_product(
   product : @core.Product,
 ) -> Unit raise GraphError {
   self.add_node(product.id, "product")
+  self.products[product.id] = product
   if product.id != self.root && self.order.length() == 0 {
     self.order.push(product.id)
   }
@@ -36,6 +48,46 @@ pub fn Bom::add_material(
   material : @core.MaterialNode,
 ) -> Unit raise GraphError {
   self.add_node(material.id, "material")
+  self.materials[material.id] = material
+}
+
+///|
+pub fn Bom::add_process(
+  self : Bom,
+  process : @core.ProcessStep,
+) -> Unit raise GraphError {
+  if self.processes.contains(process.id) {
+    raise GraphError::InvalidEdge("duplicate process: {process.id}")
+  }
+  if !self.nodes.contains(process.node_id) {
+    raise GraphError::UnknownNode(process.node_id)
+  }
+  self.processes[process.id] = process
+}
+
+///|
+pub fn Bom::root_product(self : Bom) -> @core.Product? {
+  self.products.get(self.root)
+}
+
+///|
+pub fn Bom::material(self : Bom, id : String) -> @core.MaterialNode? {
+  self.materials.get(id)
+}
+
+///|
+pub fn Bom::processes(self : Bom) -> Array[@core.ProcessStep] {
+  self.processes.values().collect()
+}
+
+///|
+pub fn Bom::edges(self : Bom) -> Array[BomEdge] {
+  self.edges.copy()
+}
+
+///|
+pub fn Bom::materials(self : Bom) -> Array[@core.MaterialNode] {
+  self.materials.values().collect()
 }
 
 ///|

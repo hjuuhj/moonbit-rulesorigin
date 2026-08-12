@@ -18,3 +18,5 @@
 - Started BOM graph RED tests for valid topology, missing references, and cycles.
 - Implemented `Bom`, `BomEdge`, and typed graph diagnostics; next verification is `moon fmt` plus `moon test evaluate --deny-warn`.
 - `moon ide doc` confirmed current replacements: `Map::default`, `Array::rev`, and `!expr`; applying these instead of deprecated APIs.
+- BOM graph GREEN: `moon test evaluate --deny-warn` passed 3/3; committed `f064a37 feat(evaluate): validate multi-level bom graphs`.
+- Started typed rules RED tests for tariff shifts, exact integer RVC, and member-region accumulation.
