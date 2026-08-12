@@ -1,0 +1,123 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hjuuhj/moonbit-rulesorigin/core"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn validate_code(String) -> String raise InputError
+
+pub fn validate_date(String) -> String raise InputError
+
+// Errors
+pub(all) suberror InputError {
+  EmptyIdentifier(String)
+  NegativeValue(String)
+  InvalidCode(String)
+  InvalidDate(String)
+  InvalidPercentage(String)
+} derive(Eq, @debug.Debug)
+pub fn InputError::message(Self) -> String
+
+// Types and methods
+pub(all) enum AccumulationMode {
+  None
+  Bilateral
+  Regional
+  CrossBorderProcessing
+} derive(Eq, @debug.Debug)
+
+pub(all) struct AgreementVersion {
+  id : String
+  version : String
+  effective_date : String
+  members : Array[String]
+  accumulation : AccumulationMode
+}
+pub fn AgreementVersion::new(id~ : String, version~ : String, effective_date~ : String, members~ : Array[String], accumulation~ : AccumulationMode) -> Self raise InputError
+
+pub(all) enum DecisionStatus {
+  Qualified
+  NotQualified
+  InsufficientInformation
+} derive(Eq, @debug.Debug)
+
+pub(all) struct Evidence {
+  id : String
+  kind : EvidenceKind
+  source_reference : String
+  provider : String
+  status : EvidenceStatus
+  note : String
+}
+pub fn Evidence::new(id~ : String, kind~ : EvidenceKind, source_reference~ : String, provider~ : String, status~ : EvidenceStatus, note? : String) -> Self raise InputError
+
+pub(all) enum EvidenceKind {
+  SupplierDeclaration
+  CommercialInvoice
+  ProductionRecord
+  ClassificationRuling
+  UserNote
+} derive(Eq, @debug.Debug)
+
+pub(all) enum EvidenceStatus {
+  Verified
+  Declared
+  Missing
+  Conflicting
+} derive(Eq, @debug.Debug)
+
+pub(all) struct MaterialNode {
+  id : String
+  code : String
+  quantity : Int
+  value_units : Int
+  origin : OriginStatus
+  supplier : String
+  declaration_id : String?
+  region : String
+}
+pub fn MaterialNode::new(id~ : String, code~ : String, quantity~ : Int, value_units~ : Int, origin~ : OriginStatus, supplier? : String, declaration_id? : String?, region? : String) -> Self raise InputError
+
+pub(all) enum OriginStatus {
+  Originating
+  NonOriginating
+  Unknown
+} derive(Eq, @debug.Debug)
+
+pub(all) struct ProcessStep {
+  id : String
+  node_id : String
+  kind : String
+  country : String
+  sequence : Int
+  duration_hours : Int?
+}
+pub fn ProcessStep::new(id~ : String, node_id~ : String, kind~ : String, country~ : String, sequence~ : Int, duration_hours? : Int?) -> Self raise InputError
+
+pub(all) struct Product {
+  id : String
+  code : String
+  value_units : Int
+  origin : OriginStatus
+  region : String
+}
+pub fn Product::new(id~ : String, code~ : String, value_units~ : Int, origin~ : OriginStatus, region? : String) -> Self raise InputError
+
+pub(all) struct SupplierDeclaration {
+  id : String
+  supplier : String
+  material_id : String
+  origin : OriginStatus
+  region : String
+  valid_from : String
+  valid_until : String?
+  evidence_ids : Array[String]
+}
+pub fn SupplierDeclaration::new(id~ : String, supplier~ : String, material_id~ : String, origin~ : OriginStatus, region~ : String, valid_from~ : String, valid_until? : String?, evidence_ids? : Array[String]) -> Self raise InputError
+
+// Type aliases
+
+// Traits
+
