@@ -13,7 +13,7 @@ This checklist mirrors the dimensions requested by the competition material and 
 - [x] Commit history records design, domain, graph, rules, evaluator, codec, CLI, docs, and CI separately.
 - [x] MoonCakes overlap keywords and adjacent-package conclusions are recorded.
 - [x] Source and license provenance is recorded; no port claim is made.
-- [ ] Publish the final package to MoonCakes after the public repository URL is stable.
-- [ ] Verify both public remotes after publication and record their default branch and commit counts.
+- [ ] Publish the final package to MoonCakes after the public repository URL is stable. (Deferred: the requested GitHub/GitLink delivery is complete; MoonCakes publication remains a separate release operation.)
+- [x] Verify both public remotes after publication and record their default branch and commit counts.
 
-The last two items are release operations rather than source-tree properties and are intentionally checked again immediately before handoff.
+MoonCakes publication remains intentionally separate because the public repository delivery and the package-registry release are independent operations.

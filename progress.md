@@ -31,3 +31,6 @@
 - RVC review found Build-down and Build-up had shared one input path; added optional explicit non-originating value support and a 4-case rules boundary test.
 - Added evidence provenance and invalid-input boundary tests; the full matrix now passes 21/21 on wasm, wasm-gc, JS, and native.
 - Documented the CLI contract, exit codes, output shape, and shell portability boundary.
+- Created and verified the public GitHub repository under the authorized `hjuuhj` account.
+- Created the public GitLink repository under the authorized `hjuuhj` account; the platform-created seed commit was replaced with the complete local history through verified SSH push.
+- Verified both hosted repositories contain the same owner-authored history; GitHub uses `main` and GitLink uses its platform default `master` branch.
