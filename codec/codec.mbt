@@ -24,10 +24,10 @@ fn parse_accumulation(
 ///|
 fn parse_rule(input : RuleInput) -> @rules.OriginRule raise CodecError {
   match input.kind {
-    "ctc" => {
-      let tariff_kind = if input.id.contains("cth") {
+    "ctc" | "cth" | "cts" => {
+      let tariff_kind = if input.kind == "cth" {
         @rules.TariffShiftKind::Cth
-      } else if input.id.contains("cts") {
+      } else if input.kind == "cts" {
         @rules.TariffShiftKind::Cts
       } else {
         @rules.TariffShiftKind::Ctc

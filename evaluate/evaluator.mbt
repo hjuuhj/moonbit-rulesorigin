@@ -35,6 +35,23 @@ fn unknown_materials(materials : Array[@core.MaterialNode]) -> Array[String] {
 }
 
 ///|
+fn material_is_originating(
+  material : @core.MaterialNode,
+  product : @core.Product,
+  agreement : @core.AgreementVersion,
+) -> Bool {
+  match material.origin {
+    @core.OriginStatus::Originating => true
+    @core.OriginStatus::NonOriginating =>
+      @rules.AccumulationPolicy::new(
+        mode=agreement.accumulation,
+        members=agreement.members,
+      ).allows(region=product.region, supplier_region=material.region)
+    @core.OriginStatus::Unknown => false
+  }
+}
+
+///|
 fn tariff_shift_passes(
   rule : @rules.TariffShiftRule,
   input_code : String,
@@ -63,26 +80,49 @@ fn evaluate_rule(
   rule_id : String,
   rule : @rules.OriginRule,
 ) -> RuleEvaluation {
-  ignore(agreement)
   let materials = bom.materials()
   let evidence = evidence_for_materials(materials)
   match rule {
     @rules.OriginRule::CompleteAcquisition(_) => {
       let missing = unknown_materials(materials)
-      if missing.length() > 0 {
-        RuleEvaluation::new(
-          rule_id~,
-          status=RuleStatus::Missing,
-          reason="one or more material origins are unknown",
-          evidence~,
-        )
-      } else {
-        RuleEvaluation::new(
-          rule_id~,
-          status=RuleStatus::Passed,
-          reason="all material origins are declared",
-          evidence~,
-        )
+      match bom.root_product() {
+        None =>
+          RuleEvaluation::new(
+            rule_id~,
+            status=RuleStatus::Missing,
+            reason="root product is missing",
+            evidence~,
+          )
+        Some(_) if missing.length() > 0 =>
+          RuleEvaluation::new(
+            rule_id~,
+            status=RuleStatus::Missing,
+            reason="one or more material origins are unknown",
+            evidence~,
+          )
+        Some(product) => {
+          let mut passed = true
+          for material in materials {
+            if !material_is_originating(material, product, agreement) {
+              passed = false
+            }
+          }
+          if passed {
+            RuleEvaluation::new(
+              rule_id~,
+              status=RuleStatus::Passed,
+              reason="all materials qualify under the agreement",
+              evidence~,
+            )
+          } else {
+            RuleEvaluation::new(
+              rule_id~,
+              status=RuleStatus::Failed,
+              reason="a material is not originating under the agreement",
+              evidence~,
+            )
+          }
+        }
       }
     }
     @rules.OriginRule::TariffShift(shift_rule) =>
@@ -132,7 +172,7 @@ fn evaluate_rule(
           let mut total = product.value_units
           for material in materials {
             total = total + material.value_units
-            if material.origin == @core.OriginStatus::Originating {
+            if material_is_originating(material, product, agreement) {
               originating = originating + material.value_units
             }
           }
