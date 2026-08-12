@@ -21,10 +21,10 @@ pub(all) struct Bom {
 pub fn Bom::new(root~ : String) -> Bom {
   {
     root,
-    nodes: Map::default(),
-    products: Map::default(),
-    materials: Map::default(),
-    processes: Map::default(),
+    nodes: Default::default(),
+    products: Default::default(),
+    materials: Default::default(),
+    processes: Default::default(),
     edges: [],
     order: [],
   }
@@ -133,8 +133,8 @@ pub fn Bom::validate(self : Bom) -> Unit raise GraphError {
 
 ///|
 pub fn Bom::topological_order(self : Bom) -> Array[String] raise GraphError {
-  let incoming : Map[String, Int] = Map::default()
-  let outgoing : Map[String, Array[String]] = Map::default()
+  let incoming : Map[String, Int] = Default::default()
+  let outgoing : Map[String, Array[String]] = Default::default()
   for id, _ in self.nodes {
     incoming[id] = 0
     outgoing[id] = []

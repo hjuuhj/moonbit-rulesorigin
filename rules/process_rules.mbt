@@ -40,7 +40,7 @@ pub fn ProcessingRule::matches(
   self : ProcessingRule,
   steps : Array[@core.ProcessStep],
 ) -> Bool {
-  let seen : Map[String, Bool] = Map::default()
+  let seen : Map[String, Bool] = Default::default()
   for step in steps {
     if step.country == self.required_region {
       seen[step.kind] = true
