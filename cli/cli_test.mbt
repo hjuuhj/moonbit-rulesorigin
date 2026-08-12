@@ -26,3 +26,10 @@ test "help is available without a document" {
   inspect(result.exit_code, content="0")
   inspect(result.stdout.contains("--jsonl"), content="true")
 }
+
+///|
+test "bundled demo is runnable" {
+  let result = @cli.run(["--demo"])
+  inspect(result.exit_code, content="0")
+  inspect(result.stdout.contains("Qualified"), content="true")
+}

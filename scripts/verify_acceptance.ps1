@@ -1,0 +1,21 @@
+$ErrorActionPreference = "Stop"
+
+if (-not (Test-Path "examples/basic.json")) {
+  throw "examples/basic.json is missing"
+}
+
+$output = moon run cmd/rulesorigin -- --demo
+if ($LASTEXITCODE -ne 0) {
+  throw "CLI exited with $LASTEXITCODE"
+}
+if ($output -notmatch '"status"\s*:\s*"Qualified"') {
+  throw "CLI output did not contain a Qualified decision: $output"
+}
+
+moon fmt --check
+moon check --target all --deny-warn
+moon test --target all --deny-warn
+moon info
+git diff --exit-code
+
+Write-Output "RulesOrigin acceptance checks passed."

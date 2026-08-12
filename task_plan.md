@@ -8,8 +8,8 @@ Create and deliver `moonbit-rulesorigin`, a mature, extensible MoonBit rules-of-
 
 - Phase 1: completed - context, competition, ecosystem, and repository requirements research
 - Phase 2: completed - approved design written and self-reviewed
-- Phase 3: in progress - core, BOM, rules, and evaluator are implemented; structured codec and CLI remain
-- Phase 4: pending - CI, documentation, metadata, and source-scale expansion
+- Phase 3: completed - core, BOM, rules, evaluator, structured codec, and CLI implemented
+- Phase 4: in progress - CI, documentation, metadata, and source-scale expansion
 - Phase 5: pending - local verification and CLI checks
 - Phase 6: pending - GitHub/GitLink repository creation and pushes
 - Phase 7: pending - OSC2026-style self-audit and final corrections

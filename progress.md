@@ -25,3 +25,6 @@
 - Evaluator GREEN: `moon check evaluate --deny-warn` and `moon test evaluate --deny-warn` pass (6/6).
 - Queried the current JSON and environment APIs from the installed MoonBit toolchain before implementing the codec boundary.
 - Codec debugging found an empty-product fixture causing the intended input guard to fire; corrected the fixture and verified codec tests on native, wasm-gc, and JS targets (2/2 on each).
+- Added the JSON/JSONL CLI, native executable entry, example document, competition proposal, domain semantics, source attribution, self-audit, contribution guide, changelog, and cross-platform CI.
+- Acceptance debugging found Windows command-line quoting strips JSON object quotes; added a deterministic `--demo` executable smoke path while retaining JSON/JSONL codec and CLI tests for structured input.
+- Current full verification reaches 18/18 tests on wasm, wasm-gc, JS, and native, with all-target check/build, `moon fmt --check`, generated-interface diff, and acceptance smoke test passing.

@@ -17,8 +17,61 @@ fn help_text() -> String {
     #|Options:
     #|  --json   evaluate one structured JSON document
     #|  --jsonl  evaluate each remaining argument as one JSON document
+    #|  --demo   run the bundled structured example
     #|  --help   show this help
   text
+}
+
+///|
+fn demo_document() -> @codec.InputDocument {
+  {
+    agreement: @codec.AgreementInput::{
+      id: "RCEP",
+      version: "2026.1",
+      effective_date: "2026-01-01",
+      members: ["CN", "JP"],
+      accumulation: "regional",
+    },
+    products: [
+      @codec.ProductInput::{
+        id: "phone",
+        code: "8517.13",
+        value_units: 10000,
+        origin: "originating",
+        region: "CN",
+      },
+    ],
+    materials: [
+      @codec.MaterialInput::{
+        id: "chip",
+        code: "8542.31",
+        quantity: 1,
+        value_units: 4000,
+        origin: "originating",
+        region: "JP",
+      },
+    ],
+    edges: [
+      @codec.EdgeInput::{
+        parent: "phone",
+        child: "chip",
+        quantity: 1,
+        value_units: 4000,
+      },
+    ],
+    processes: [],
+    rules: [
+      @codec.RuleInput::{
+        kind: "cts",
+        id: "phone-cts",
+        threshold_basis_points: 0,
+        formula: "build_down",
+        required_kinds: [],
+        required_region: "",
+        forbidden_kinds: [],
+      },
+    ],
+  }
 }
 
 ///|
@@ -48,6 +101,14 @@ fn join_lines(lines : Array[String]) -> String {
 pub fn run(args : Array[String]) -> CommandResult {
   if args.length() == 0 || args[0] == "--help" || args[0] == "-h" {
     return { exit_code: 0, stdout: help_text(), stderr: "" }
+  }
+  if args[0] == "--demo" {
+    let output = try @codec.evaluate_document(demo_document()) catch {
+      error => return { exit_code: 70, stdout: "", stderr: error.message() }
+    } noraise {
+      value => value
+    }
+    return { exit_code: 0, stdout: output.to_json_string(), stderr: "" }
   }
   if args[0] == "--json" {
     if args.length() != 2 {
