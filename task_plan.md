@@ -1,0 +1,31 @@
+# MoonBit RulesOrigin Hackathon Delivery Plan
+
+## Goal
+
+Create and deliver `moonbit-rulesorigin`, a mature, extensible MoonBit rules-of-origin and supply-chain accumulation engine for the August 2026 official MoonBit hackathon, with verifiable CI, documentation, history, and GitHub/GitLink publication.
+
+## Status
+
+- Phase 1: completed — context, competition, ecosystem, and repository requirements research
+- Phase 2: completed — approved design written and self-reviewed
+- Phase 3: pending — implementation plan after user review of the design document
+- Phase 3: pending — MoonBit implementation and tests
+- Phase 4: pending — CI, documentation, metadata, and source-scale expansion
+- Phase 5: pending — local verification and CLI checks
+- Phase 6: pending — GitHub/GitLink repository creation and pushes
+- Phase 7: pending — OSC2026-style self-audit and final corrections
+
+## Constraints
+
+- Keep the scope as a reusable library plus a practical CLI boundary; structured input only in the first release, no OCR.
+- Avoid mature MoonBit ecosystem projects with highly overlapping functionality; record the checked keywords and conclusion in findings.md and README.
+- Use only the account owner as the contributor identity; never add virtual co-authors or generated authors.
+- Make at least 10 valid commits in each remote repository history without empty or misleading commits.
+- Run the latest available MoonBit toolchain checks, including `moon fmt --deny-warn` and `moon info --deny-warn`, plus the requested CLI workflow check.
+- Do not store or echo GitLink credentials in tracked files, commits, logs, or final responses.
+
+## Errors Encountered
+
+| Error | Attempt | Resolution |
+|---|---:|---|
+| `git log` reported no commits on `master` | 1 | Confirmed this is a new empty repository; proceed with initialization and record it as baseline context |
