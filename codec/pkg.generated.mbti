@@ -1,0 +1,100 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hjuuhj/moonbit-rulesorigin/codec"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn evaluate_document(InputDocument) -> DecisionOutput raise CodecError
+
+pub fn parse_document(String) -> InputDocument raise CodecError
+
+// Errors
+pub(all) suberror CodecError {
+  Json(String)
+  InvalidValue(String, String)
+  Core(String)
+  Graph(String)
+  Rule(String)
+} derive(Eq, @debug.Debug)
+pub fn CodecError::message(Self) -> String
+
+// Types and methods
+pub(all) struct AgreementInput {
+  id : String
+  version : String
+  effective_date : String
+  members : Array[String]
+  accumulation : String
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub(all) struct DecisionOutput {
+  status : String
+  missing_fields : Array[String]
+  rule_evaluations : Array[RuleOutput]
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn DecisionOutput::to_json_string(Self) -> String
+
+pub(all) struct EdgeInput {
+  parent : String
+  child : String
+  quantity : Int
+  value_units : Int
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub(all) struct InputDocument {
+  agreement : AgreementInput
+  products : Array[ProductInput]
+  materials : Array[MaterialInput]
+  edges : Array[EdgeInput]
+  processes : Array[ProcessInput]
+  rules : Array[RuleInput]
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub(all) struct MaterialInput {
+  id : String
+  code : String
+  quantity : Int
+  value_units : Int
+  origin : String
+  region : String
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub(all) struct ProcessInput {
+  id : String
+  node_id : String
+  kind : String
+  country : String
+  sequence : Int
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub(all) struct ProductInput {
+  id : String
+  code : String
+  value_units : Int
+  origin : String
+  region : String
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub(all) struct RuleInput {
+  kind : String
+  id : String
+  threshold_basis_points : Int
+  formula : String
+  required_kinds : Array[String]
+  required_region : String
+  forbidden_kinds : Array[String]
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub(all) struct RuleOutput {
+  rule_id : String
+  status : String
+  reason : String
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+// Type aliases
+
+// Traits
+

@@ -1,0 +1,94 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hjuuhj/moonbit-rulesorigin/evaluate"
+
+import {
+  "hjuuhj/moonbit-rulesorigin/core",
+  "hjuuhj/moonbit-rulesorigin/rules",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+pub(all) suberror GraphError {
+  DuplicateNode(String)
+  UnknownNode(String)
+  InvalidEdge(String)
+  Cycle(Array[String])
+  WrongRoot(String)
+} derive(Eq, @debug.Debug)
+
+// Types and methods
+pub(all) struct Bom {
+  root : String
+  mut nodes : Map[String, String]
+  mut products : Map[String, @core.Product]
+  mut materials : Map[String, @core.MaterialNode]
+  mut processes : Map[String, @core.ProcessStep]
+  mut edges : Array[BomEdge]
+  order : Array[String]
+}
+pub fn Bom::add_edge(Self, parent~ : String, child~ : String, quantity~ : Int, value_units~ : Int) -> Unit raise GraphError
+pub fn Bom::add_material(Self, @core.MaterialNode) -> Unit raise GraphError
+pub fn Bom::add_process(Self, @core.ProcessStep) -> Unit raise GraphError
+pub fn Bom::add_product(Self, @core.Product) -> Unit raise GraphError
+pub fn Bom::edges(Self) -> Array[BomEdge]
+pub fn Bom::material(Self, String) -> @core.MaterialNode?
+pub fn Bom::materials(Self) -> Array[@core.MaterialNode]
+pub fn Bom::new(root~ : String) -> Self
+pub fn Bom::processes(Self) -> Array[@core.ProcessStep]
+pub fn Bom::root_product(Self) -> @core.Product?
+pub fn Bom::topological_order(Self) -> Array[String] raise GraphError
+pub fn Bom::validate(Self) -> Unit raise GraphError
+
+pub(all) struct BomEdge {
+  parent : String
+  child : String
+  quantity : Int
+  value_units : Int
+}
+
+pub(all) struct Decision {
+  final_status : @core.DecisionStatus
+  evaluations : Array[RuleEvaluation]
+  missing : Array[String]
+}
+pub fn Decision::missing_fields(Self) -> Array[String]
+pub fn Decision::new(final_status~ : @core.DecisionStatus, evaluations~ : Array[RuleEvaluation], missing~ : Array[String]) -> Self
+pub fn Decision::rule_evaluations(Self) -> Array[RuleEvaluation]
+pub fn Decision::status(Self) -> @core.DecisionStatus
+
+pub enum Evaluator {
+}
+pub fn Evaluator::evaluate(Bom, @core.AgreementVersion, Array[@rules.OriginRule]) -> Decision
+
+pub(all) struct EvidenceRef {
+  id : String
+  subject : String
+  status : @core.EvidenceStatus
+  note : String
+}
+pub fn EvidenceRef::new(id~ : String, subject~ : String, status~ : @core.EvidenceStatus, note~ : String) -> Self
+
+pub(all) struct RuleEvaluation {
+  rule_id : String
+  status : RuleStatus
+  reason : String
+  evidence : Array[EvidenceRef]
+}
+pub fn RuleEvaluation::evidence(Self) -> Array[EvidenceRef]
+pub fn RuleEvaluation::new(rule_id~ : String, status~ : RuleStatus, reason~ : String, evidence~ : Array[EvidenceRef]) -> Self
+pub fn RuleEvaluation::reason(Self) -> String
+pub fn RuleEvaluation::rule_id(Self) -> String
+pub fn RuleEvaluation::status(Self) -> RuleStatus
+
+pub(all) enum RuleStatus {
+  Passed
+  Failed
+  Missing
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits
+

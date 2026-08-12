@@ -10,6 +10,8 @@ pub fn validate_code(String) -> String raise InputError
 
 pub fn validate_date(String) -> String raise InputError
 
+pub fn validate_identifier(String, String) -> String raise InputError
+
 // Errors
 pub(all) suberror InputError {
   EmptyIdentifier(String)

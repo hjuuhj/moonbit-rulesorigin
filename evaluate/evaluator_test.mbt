@@ -70,14 +70,11 @@ test "minimal processing returns not qualified" {
       sequence=1,
     ),
   )
-  let rule = try! @rules.MinimalProcessingRule::new(
-    id="minimal",
-    forbidden_kinds=["packing"],
-  )
-  let decision = @evaluate.Evaluator::evaluate(
-    bom,
-    simple_agreement(),
-    [@rules.OriginRule::MinimalProcessing(rule)],
-  )
+  let rule = try! @rules.MinimalProcessingRule::new(id="minimal", forbidden_kinds=[
+    "packing",
+  ])
+  let decision = @evaluate.Evaluator::evaluate(bom, simple_agreement(), [
+    @rules.OriginRule::MinimalProcessing(rule),
+  ])
   debug_inspect(decision.status(), content="NotQualified")
 }

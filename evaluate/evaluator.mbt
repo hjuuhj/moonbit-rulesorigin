@@ -11,12 +11,14 @@ fn evidence_for_materials(
       @core.OriginStatus::Unknown => @core.EvidenceStatus::Missing
       _ => @core.EvidenceStatus::Declared
     }
-    evidence.push(EvidenceRef::new(
-      id="material:{material.id}",
-      subject="{material.id}",
-      status=status,
-      note="material origin fact",
-    ))
+    evidence.push(
+      EvidenceRef::new(
+        id="material:{material.id}",
+        subject="{material.id}",
+        status~,
+        note="material origin fact",
+      ),
+    )
   }
   evidence
 }
@@ -38,11 +40,7 @@ fn tariff_shift_passes(
   input_code : String,
   output_code : String,
 ) -> Bool {
-  try rule.matches(
-    input_code=input_code,
-    output_code=output_code,
-    exception=false,
-  ) catch {
+  try rule.matches(input_code~, output_code~, exception=false) catch {
     _ => false
   } noraise {
     value => value
@@ -50,11 +48,7 @@ fn tariff_shift_passes(
 }
 
 ///|
-fn rvc_passes(
-  rule : @rules.RvcRule,
-  originating : Int,
-  total : Int,
-) -> Bool {
+fn rvc_passes(rule : @rules.RvcRule, originating : Int, total : Int) -> Bool {
   try rule.passes(originating_units=originating, total_units=total) catch {
     _ => false
   } noraise {
@@ -77,28 +71,29 @@ fn evaluate_rule(
       let missing = unknown_materials(materials)
       if missing.length() > 0 {
         RuleEvaluation::new(
-          rule_id=rule_id,
+          rule_id~,
           status=RuleStatus::Missing,
           reason="one or more material origins are unknown",
-          evidence=evidence,
+          evidence~,
         )
       } else {
         RuleEvaluation::new(
-          rule_id=rule_id,
+          rule_id~,
           status=RuleStatus::Passed,
           reason="all material origins are declared",
-          evidence=evidence,
+          evidence~,
         )
       }
     }
-    @rules.OriginRule::TariffShift(shift_rule) => {
+    @rules.OriginRule::TariffShift(shift_rule) =>
       match bom.root_product() {
-        None => RuleEvaluation::new(
-          rule_id=rule_id,
-          status=RuleStatus::Missing,
-          reason="root product is missing",
-          evidence=evidence,
-        )
+        None =>
+          RuleEvaluation::new(
+            rule_id~,
+            status=RuleStatus::Missing,
+            reason="root product is missing",
+            evidence~,
+          )
         Some(product) => {
           let mut passed = true
           for material in materials {
@@ -108,30 +103,30 @@ fn evaluate_rule(
           }
           if passed {
             RuleEvaluation::new(
-              rule_id=rule_id,
+              rule_id~,
               status=RuleStatus::Passed,
               reason="all material tariff classifications satisfy the shift",
-              evidence=evidence,
+              evidence~,
             )
           } else {
             RuleEvaluation::new(
-              rule_id=rule_id,
+              rule_id~,
               status=RuleStatus::Failed,
               reason="at least one material does not satisfy the tariff shift",
-              evidence=evidence,
+              evidence~,
             )
           }
         }
       }
-    }
-    @rules.OriginRule::RegionalValueContent(rvc_rule) => {
+    @rules.OriginRule::RegionalValueContent(rvc_rule) =>
       match bom.root_product() {
-        None => RuleEvaluation::new(
-          rule_id=rule_id,
-          status=RuleStatus::Missing,
-          reason="root product is missing",
-          evidence=evidence,
-        )
+        None =>
+          RuleEvaluation::new(
+            rule_id~,
+            status=RuleStatus::Missing,
+            reason="root product is missing",
+            evidence~,
+          )
         Some(product) => {
           let mut originating = 0
           let mut total = product.value_units
@@ -143,63 +138,60 @@ fn evaluate_rule(
           }
           if total == 0 {
             RuleEvaluation::new(
-              rule_id=rule_id,
+              rule_id~,
               status=RuleStatus::Missing,
               reason="the RVC denominator is zero",
-              evidence=evidence,
+              evidence~,
             )
           } else if rvc_passes(rvc_rule, originating, total) {
             RuleEvaluation::new(
-              rule_id=rule_id,
+              rule_id~,
               status=RuleStatus::Passed,
               reason="regional value content reaches the threshold",
-              evidence=evidence,
+              evidence~,
             )
           } else {
             RuleEvaluation::new(
-              rule_id=rule_id,
+              rule_id~,
               status=RuleStatus::Failed,
               reason="regional value content is below the threshold",
-              evidence=evidence,
+              evidence~,
             )
           }
         }
       }
-    }
-    @rules.OriginRule::Processing(process_rule) => {
+    @rules.OriginRule::Processing(process_rule) =>
       if process_rule.matches(bom.processes()) {
         RuleEvaluation::new(
-          rule_id=rule_id,
+          rule_id~,
           status=RuleStatus::Passed,
           reason="required processing steps are present",
-          evidence=evidence,
+          evidence~,
         )
       } else {
         RuleEvaluation::new(
-          rule_id=rule_id,
+          rule_id~,
           status=RuleStatus::Failed,
           reason="required processing steps are missing",
-          evidence=evidence,
+          evidence~,
         )
       }
-    }
-    @rules.OriginRule::MinimalProcessing(minimal_rule) => {
+    @rules.OriginRule::MinimalProcessing(minimal_rule) =>
       if minimal_rule.matches(bom.processes()) {
         RuleEvaluation::new(
-          rule_id=rule_id,
+          rule_id~,
           status=RuleStatus::Failed,
           reason="a forbidden minimal operation is present",
-          evidence=evidence,
+          evidence~,
         )
       } else {
         RuleEvaluation::new(
-          rule_id=rule_id,
+          rule_id~,
           status=RuleStatus::Passed,
           reason="no forbidden minimal operation is present",
-          evidence=evidence,
+          evidence~,
         )
       }
-    }
   }
 }
 
@@ -228,12 +220,7 @@ pub fn Evaluator::evaluate(
     _ => ()
   }
   for rule in rules {
-    let evaluation = evaluate_rule(
-      bom,
-      agreement,
-      rule_label(rule),
-      rule,
-    )
+    let evaluation = evaluate_rule(bom, agreement, rule_label(rule), rule)
     evaluations.push(evaluation)
     if evaluation.status == RuleStatus::Missing {
       for field in unknown_materials(bom.materials()) {
@@ -263,9 +250,5 @@ pub fn Evaluator::evaluate(
   } else {
     @core.DecisionStatus::Qualified
   }
-  Decision::new(
-    final_status=final_status,
-    evaluations=evaluations,
-    missing=missing,
-  )
+  Decision::new(final_status~, evaluations~, missing~)
 }

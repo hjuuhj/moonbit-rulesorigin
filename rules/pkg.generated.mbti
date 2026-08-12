@@ -1,0 +1,72 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hjuuhj/moonbit-rulesorigin/rules"
+
+import {
+  "hjuuhj/moonbit-rulesorigin/core",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct AccumulationPolicy {
+  mode : @core.AccumulationMode
+  members : Array[String]
+}
+pub fn AccumulationPolicy::allows(Self, region~ : String, supplier_region~ : String) -> Bool
+pub fn AccumulationPolicy::new(mode~ : @core.AccumulationMode, members~ : Array[String]) -> Self
+
+pub(all) struct MinimalProcessingRule {
+  id : String
+  forbidden_kinds : Array[String]
+}
+pub fn MinimalProcessingRule::matches(Self, Array[@core.ProcessStep]) -> Bool
+pub fn MinimalProcessingRule::new(id~ : String, forbidden_kinds~ : Array[String]) -> Self raise @core.InputError
+
+pub(all) enum OriginRule {
+  CompleteAcquisition(String)
+  TariffShift(TariffShiftRule)
+  RegionalValueContent(RvcRule)
+  Processing(ProcessingRule)
+  MinimalProcessing(MinimalProcessingRule)
+}
+
+pub(all) struct ProcessingRule {
+  id : String
+  required_kinds : Array[String]
+  required_region : String
+}
+pub fn ProcessingRule::matches(Self, Array[@core.ProcessStep]) -> Bool
+pub fn ProcessingRule::new(id~ : String, required_kinds~ : Array[String], required_region~ : String) -> Self raise @core.InputError
+
+pub(all) enum RvcFormula {
+  BuildDown
+  BuildUp
+} derive(Eq, @debug.Debug)
+
+pub(all) struct RvcRule {
+  id : String
+  formula : RvcFormula
+  threshold_basis_points : Int
+}
+pub fn RvcRule::new(id~ : String, formula~ : RvcFormula, threshold_basis_points~ : Int) -> Self raise @core.InputError
+pub fn RvcRule::passes(Self, originating_units~ : Int, total_units~ : Int) -> Bool raise @core.InputError
+
+pub(all) enum TariffShiftKind {
+  Ctc
+  Cth
+  Cts
+} derive(Eq, @debug.Debug)
+
+pub(all) struct TariffShiftRule {
+  kind : TariffShiftKind
+}
+pub fn TariffShiftRule::matches(Self, input_code~ : String, output_code~ : String, exception~ : Bool) -> Bool raise @core.InputError
+pub fn TariffShiftRule::new(kind~ : TariffShiftKind) -> Self
+
+// Type aliases
+
+// Traits
+

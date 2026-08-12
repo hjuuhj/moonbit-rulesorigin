@@ -23,3 +23,5 @@
 - Rules GREEN: tariff-shift, RVC, and accumulation tests pass under `moon test rules --deny-warn`; committed `ecc0039 feat(rules): add tariff rvc and accumulation policies`.
 - Evaluator RED isolated current labelled-argument and package-import diagnostics; corrected the fixtures and implemented tri-state decisions, rule evaluations, and material evidence references.
 - Evaluator GREEN: `moon check evaluate --deny-warn` and `moon test evaluate --deny-warn` pass (6/6).
+- Queried the current JSON and environment APIs from the installed MoonBit toolchain before implementing the codec boundary.
+- Codec debugging found an empty-product fixture causing the intended input guard to fire; corrected the fixture and verified codec tests on native, wasm-gc, and JS targets (2/2 on each).
