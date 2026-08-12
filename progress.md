@@ -20,3 +20,6 @@
 - `moon ide doc` confirmed current replacements: `Map::default`, `Array::rev`, and `!expr`; applying these instead of deprecated APIs.
 - BOM graph GREEN: `moon test evaluate --deny-warn` passed 3/3; committed `f064a37 feat(evaluate): validate multi-level bom graphs`.
 - Started typed rules RED tests for tariff shifts, exact integer RVC, and member-region accumulation.
+- Rules GREEN: tariff-shift, RVC, and accumulation tests pass under `moon test rules --deny-warn`; committed `ecc0039 feat(rules): add tariff rvc and accumulation policies`.
+- Evaluator RED isolated current labelled-argument and package-import diagnostics; corrected the fixtures and implemented tri-state decisions, rule evaluations, and material evidence references.
+- Evaluator GREEN: `moon check evaluate --deny-warn` and `moon test evaluate --deny-warn` pass (6/6).

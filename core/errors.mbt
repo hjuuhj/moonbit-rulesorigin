@@ -19,7 +19,7 @@ pub fn InputError::message(self : InputError) -> String {
 }
 
 ///|
-fn validate_identifier(
+pub fn validate_identifier(
   value : String,
   field : String,
 ) -> String raise InputError {

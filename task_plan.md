@@ -6,14 +6,13 @@ Create and deliver `moonbit-rulesorigin`, a mature, extensible MoonBit rules-of-
 
 ## Status
 
-- Phase 1: completed — context, competition, ecosystem, and repository requirements research
-- Phase 2: completed — approved design written and self-reviewed
-- Phase 3: in_progress — implementation plan written and execution started
-- Phase 3: pending — MoonBit implementation and tests
-- Phase 4: pending — CI, documentation, metadata, and source-scale expansion
-- Phase 5: pending — local verification and CLI checks
-- Phase 6: pending — GitHub/GitLink repository creation and pushes
-- Phase 7: pending — OSC2026-style self-audit and final corrections
+- Phase 1: completed - context, competition, ecosystem, and repository requirements research
+- Phase 2: completed - approved design written and self-reviewed
+- Phase 3: in progress - core, BOM, rules, and evaluator are implemented; structured codec and CLI remain
+- Phase 4: pending - CI, documentation, metadata, and source-scale expansion
+- Phase 5: pending - local verification and CLI checks
+- Phase 6: pending - GitHub/GitLink repository creation and pushes
+- Phase 7: pending - OSC2026-style self-audit and final corrections
 
 ## Constraints
 
@@ -21,11 +20,12 @@ Create and deliver `moonbit-rulesorigin`, a mature, extensible MoonBit rules-of-
 - Avoid mature MoonBit ecosystem projects with highly overlapping functionality; record the checked keywords and conclusion in findings.md and README.
 - Use only the account owner as the contributor identity; never add virtual co-authors or generated authors.
 - Make at least 10 valid commits in each remote repository history without empty or misleading commits.
-- Run the latest available MoonBit toolchain checks, including `moon fmt --deny-warn` and `moon info --deny-warn`, plus the requested CLI workflow check.
+- Run the latest available MoonBit toolchain checks, including the current equivalents of `moon fmt --deny-warn` and `moon info --deny-warn`, plus the requested CLI workflow check.
 - Do not store or echo GitLink credentials in tracked files, commits, logs, or final responses.
 
 ## Errors Encountered
 
 | Error | Attempt | Resolution |
 |---|---:|---|
-| `git log` reported no commits on `master` | 1 | Confirmed this is a new empty repository; proceed with initialization and record it as baseline context |
+| `git log` reported no commits on `master` | 1 | Confirmed this is a new empty repository; proceeded with initialization and recorded it as baseline context |
+| Current MoonBit does not expose `--deny-warn` for `moon fmt` or `moon info` | 1 | Use `moon fmt --check`; run `moon info` followed by a clean `git diff --exit-code` check |

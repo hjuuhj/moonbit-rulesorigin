@@ -1,3 +1,7 @@
 import {
   "hjuuhj/moonbit-rulesorigin/core",
+  "hjuuhj/moonbit-rulesorigin/rules",
 }
+
+import {
+} for "test"
