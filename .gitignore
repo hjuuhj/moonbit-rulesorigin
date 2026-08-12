@@ -1,0 +1,6 @@
+_build/
+.mooncakes/
+.repos/
+.moonagent/
+*.credentials.json
+*.secret
