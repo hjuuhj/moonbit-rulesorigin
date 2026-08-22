@@ -173,3 +173,23 @@ test "catalog release plan explains compatibility and next actions" {
   inspect(plan.is_ready(), content="true")
   inspect(plan.action_lines()[0], content="publish:TRADE@2")
 }
+
+///|
+test "catalog snapshot counts versions members and rule kinds" {
+  let catalog = @agreements.AgreementCatalog::new()
+  let ruleset = @agreements.RuleSet::new(
+    agreement_id="TRADE",
+    version="1",
+    effective_date="2026-01-01",
+    members=["CN", "JP"],
+  )
+  try! ruleset.add_rule(@agreements.RuleDescriptor::new(id="rvc", kind="rvc"))
+  try! ruleset.add_rule(@agreements.RuleDescriptor::new(id="cth", kind="cth"))
+  try! catalog.register(ruleset)
+  let snapshot = catalog.snapshot()
+  inspect(snapshot.agreement_count, content="1")
+  inspect(snapshot.member_count, content="2")
+  inspect(snapshot.rule_count, content="2")
+  inspect(snapshot.is_consistent(), content="true")
+  inspect(catalog.semantic_fingerprint().length() > 0, content="true")
+}

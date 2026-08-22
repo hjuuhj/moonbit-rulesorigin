@@ -47,3 +47,14 @@ test "benchmark replay digest detects changed case outcomes" {
   inspect(digest.signature.length() > 0, content="true")
   inspect(first.replay_message(second), content="replay:identical")
 }
+
+///|
+test "benchmark report exposes rates and reproducibility notes" {
+  let fixture = @benchmarks.BenchmarkFixture::small()
+  let summary = @benchmarks.BenchmarkRunner::run(fixture)
+  let report = summary.report()
+  inspect(report.status, content="passed")
+  inspect(report.pass_rate, content="100")
+  inspect(report.is_reproducible(), content="true")
+  inspect(report.lines()[0], content="benchmark=small-real-world@2026.08")
+}
