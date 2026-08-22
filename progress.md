@@ -48,3 +48,12 @@
 - `audit` TDD cycle completed: 2/2 tests pass for decision-to-audit conversion, evidence retention, missing actions, status counts, and stable rendering.
 - `benchmarks` TDD cycle completed: 2/2 tests pass for fixed fixtures, operation-count checks, expected status counts, and caller-supplied timing labeling.
 - Workspace-only source estimate after expansion is 20,263 physical / 18,885 non-blank production lines before tracked-file commit; the final acceptance count must come from `scripts/count_moonbit_source.ps1` after these files are tracked.
+
+## 2026-08-22 final local acceptance
+
+- User confirmed the approved expansion direction. Added declaration risk registers, agreement release plans and catalog snapshots, scenario ranking, audit projections/statistics, benchmark replay/reporting, and boundary tests.
+- Final tracked production count: 77 `.mbt` files, 8,580 physical lines, 8,021 non-blank lines; tests, `_build`, and `docs/competition/申报书.md` excluded by `scripts/count_moonbit_source.ps1`.
+- Final verification passed: MoonBit check all targets; 45/45 tests on wasm, wasm-gc, JS, and native; native CLI build; `moon fmt --check`; `moon info`; generated-interface normalization with clean diff; `scripts/verify_acceptance.ps1`.
+- Added and corrected generated `pkg.generated.mbti` interfaces in commit `93c88a2` so the CI interface-drift gate is clean.
+- README was kept as a mature public-project document and contains no internal proposal/contributor/acceptance wording. Apache-2.0 remains present.
+- No GitHub/GitLink push and no Mooncakes publication were performed. The only untracked file is the unchanged proposal.

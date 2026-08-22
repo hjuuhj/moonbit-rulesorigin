@@ -13,7 +13,7 @@ Create and deliver `moonbit-rulesorigin`, a mature, extensible MoonBit rules-of-
 - Phase 5: completed - local verification and CLI checks
 - Phase 6: completed - GitHub/GitLink repository creation and pushes
 - Phase 7: completed - OSC2026-style self-audit and final corrections
-- Phase 8: in_progress - local-only acceptance expansion and re-audit
+- Phase 8: completed - local-only acceptance expansion and re-audit
 
 ## Constraints
 
@@ -36,3 +36,11 @@ The current tracked production source is 1,491 non-blank MoonBit lines, so the p
 |---|---:|---|
 | `git log` reported no commits on `master` | 1 | Confirmed this is a new empty repository; proceeded with initialization and recorded it as baseline context |
 | Current MoonBit does not expose `--deny-warn` for `moon fmt` or `moon info` | 1 | Use `moon fmt --check`; run `moon info` followed by a clean `git diff --exit-code` check |
+
+## Phase 8 completion evidence
+
+- `scripts/count_moonbit_source.ps1`: 77 tracked production files, 8,580 physical lines, 8,021 non-blank lines; proposal excluded and unmodified.
+- `moon check --target all --deny-warn`: passed.
+- `moon test --target all --deny-warn`, native, JS: 45/45 passed for each target family; wasm and wasm-gc included in all-target output.
+- `moon fmt --check`, `moon info`, generated interface normalization, clean `git diff`, native CLI build, and `scripts/verify_acceptance.ps1`: passed.
+- Local commits `c881698`, `78c6626`, `2e63702`, `778c827`, `97217de`, and `93c88a2` record the final expansion and verification changes; no remote push was performed in this continuation.

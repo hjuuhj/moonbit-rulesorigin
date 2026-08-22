@@ -47,14 +47,14 @@ Searches were performed against `mooncakes.io` for `origin customs tariff supply
 
 - The user-provided workflow URL redirects from `PaiGack/moonbitlang-OSC2026` to `PaiGack/moonbit_sshclient`. Its `test.yml` runs a Linux/macOS/Windows matrix, installs the current MoonBit CLI, runs `moon fmt --check`, `moon check --deny-warn`, `moon info`, `moon test --deny-warn --enable-coverage`, coverage analysis, and native tests. Source: [workflow](https://github.com/PaiGack/moonbitlang-OSC2026/blob/main/.github/workflows/test.yml).
 - The requested MoonBit community template `check.yml` uses the same three-OS matrix, `actions/checkout@v4` with `persist-credentials: false`, current MoonBit installers, `moon version --all`, `moon update`, `moon check --target all`, `moon test --target all`, and a lint stage that runs `moon fmt` and `moon info` followed by `git diff --exit-code`. Source: [moonbit-community workflow template](https://github.com/moonbit-community/.github/blob/main/workflow-templates/check.yml).
-- Our CI will adapt these patterns to the current toolchain and explicitly include the requested `moon fmt --deny-warn` and `moon info --deny-warn` checks where supported, while keeping a format-diff guard.
+- Our CI adapts these patterns to the current toolchain: `moon fmt --check` is used because the installed CLI does not support `moon fmt --deny-warn`; `moon info` is followed by generated-interface normalization and `git diff --exit-code` because `moon info --deny-warn` is also unsupported.
 
 ### Current local audit (2026-08-22)
 
 - The current working tree is `main`, tracking `origin/main`; configured remotes are GitHub and GitLink. No push or publication will be performed in this local-only continuation.
 - The only untracked file is `docs/competition/申报书.md`. It is the user's proposal and is read-only for this task; it will not be modified, staged, or counted as implementation source.
 - Installed local toolchain: `moon 0.1.20260814` / `moonc 0.10.8+8606a5800`, dated 2026-08-14. Exact support for `--deny-warn` must be verified by command rather than assumed.
-- Correct tracked-source measurement, excluding tests and generated/build artifacts, is currently 17 production `.mbt` files, 1,580 physical lines / 1,491 non-blank lines. The earlier broader count included `_build` artifacts and is not valid evidence for project source scale.
+- Final tracked-source measurement after the local expansion, excluding tests and generated/build artifacts, is 77 production `.mbt` files, 8,580 physical lines / 8,021 non-blank lines. The counting script does not read or count `docs/competition/申报书.md`; the earlier broader count included `_build` artifacts and was rejected.
 - The public `osc2026-guide` repository currently exposes its self-check guidance through its README and `references/supplemental-knowledge.md`; the repository page also advertises a `SKILL.md` path but the linked file returned 404 in this session. The usable guidance was applied from the accessible public reference, without claiming the unavailable local skill was loaded.
 - Firecrawl CLI is not installed in this environment. Public GitHub workflow/template pages were checked using the available web reader instead.
 
@@ -68,3 +68,10 @@ Searches were performed against `mooncakes.io` for `origin customs tariff supply
 - User requires GitLink account owner `hjuuhj` as the sole GitLink contributor and the GitHub account owner as the sole GitHub contributor; no virtual co-authors.
 - User requires at least 10 valid commits in each repository history. We will create meaningful incremental commits and verify author identity, branch, remote URL, and commit count before pushing.
 - GitLink password is treated as a secret and will never be stored in repository files or displayed in output.
+
+### Final local acceptance (2026-08-22)
+
+- Toolchain: `moon 0.1.20260814`, `moonc v0.10.8+8606a5800`, `moonrun 0.1.20260814`.
+- Verification: `moon check --target all --deny-warn` passed; all-target, native, JS, wasm, and wasm-gc tests passed 45/45; native CLI build and `scripts/verify_acceptance.ps1` passed.
+- Repository state: branch `main` tracks `origin/main` and is ahead by six local commits; no push or Mooncakes publication was performed in this continuation.
+- The proposal remains the sole untracked file and was not modified, staged, or counted.
