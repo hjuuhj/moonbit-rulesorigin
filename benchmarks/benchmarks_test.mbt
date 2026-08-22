@@ -35,3 +35,15 @@ test "benchmark fixture validation exposes operation mismatches" {
   inspect(summary.regression_rate(), content="5000")
   inspect(summary.operation_mismatch_count(), content="1")
 }
+
+///|
+test "benchmark replay digest detects changed case outcomes" {
+  let fixture = @benchmarks.BenchmarkFixture::small()
+  let first = @benchmarks.BenchmarkRunner::run(fixture)
+  let second = @benchmarks.BenchmarkRunner::run(fixture)
+  let digest = first.digest()
+  inspect(digest.case_count, content="3")
+  inspect(digest.same_as(second.digest()), content="true")
+  inspect(digest.signature.length() > 0, content="true")
+  inspect(first.replay_message(second), content="replay:identical")
+}

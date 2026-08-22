@@ -155,3 +155,21 @@ test "catalog validation catches unpublishable rule sets" {
   inspect(catalog.errors().length(), content="1")
   inspect(catalog.is_publishable(), content="false")
 }
+
+///|
+test "catalog release plan explains compatibility and next actions" {
+  let catalog = @agreements.AgreementCatalog::new()
+  let ruleset = @agreements.RuleSet::new(
+    agreement_id="TRADE",
+    version="2",
+    effective_date="2026-07-01",
+    members=["CN", "JP"],
+  )
+  try! ruleset.add_rule(@agreements.RuleDescriptor::new(id="rvc", kind="rvc"))
+  try! catalog.register(ruleset)
+  let plan = catalog.release_plan(agreement_id="TRADE")
+  inspect(plan.latest_version, content="2")
+  inspect(plan.checks.length(), content="3")
+  inspect(plan.is_ready(), content="true")
+  inspect(plan.action_lines()[0], content="publish:TRADE@2")
+}

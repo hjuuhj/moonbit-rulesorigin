@@ -144,3 +144,34 @@ test "portfolio pareto frontier keeps non-dominated sourcing options" {
   })
   inspect(portfolio.pareto_frontier().length(), content="2")
 }
+
+///|
+test "portfolio ranking combines qualification, risk, and savings" {
+  let portfolio = @planning.ScenarioPortfolio::new(id="ranked")
+  portfolio.add({
+    scenario_id: "router",
+    substitution_id: "safe",
+    qualified: true,
+    rvc_basis_points: 8000,
+    total_units: 10000,
+    originating_units: 8000,
+    value_delta_units: -100,
+    violations: [],
+    warnings: [],
+  })
+  portfolio.add({
+    scenario_id: "router",
+    substitution_id: "risky",
+    qualified: false,
+    rvc_basis_points: 5000,
+    total_units: 10000,
+    originating_units: 5000,
+    value_delta_units: -500,
+    violations: ["region"],
+    warnings: [],
+  })
+  let ranking = portfolio.ranking()
+  inspect(ranking.length(), content="2")
+  inspect(ranking[0].candidate_id, content="safe")
+  inspect(portfolio.rank_lines()[0].contains("safe"), content="true")
+}

@@ -162,3 +162,40 @@ test "declaration timeline reports expiration and coverage gaps" {
     content="1",
   )
 }
+
+///|
+test "declaration risk register prioritizes missing evidence" {
+  let ledger = @assurance.DeclarationLedger::new(audit_date="2026-06-01")
+  try! ledger.add(
+    try! @assurance.DeclarationRecord::new(
+      id="risk-1",
+      supplier="supplier-a",
+      material_id="motor",
+      origin=@core.OriginStatus::Unknown,
+      region="CN",
+      valid_from="2026-01-01",
+      valid_until=None,
+      evidence_ids=[],
+      confidence=20,
+    ),
+  )
+  try! ledger.add(
+    try! @assurance.DeclarationRecord::new(
+      id="ready-1",
+      supplier="supplier-b",
+      material_id="board",
+      origin=@core.OriginStatus::Originating,
+      region="CN",
+      valid_from="2026-01-01",
+      valid_until=None,
+      evidence_ids=["ev-1"],
+      confidence=95,
+    ),
+  )
+  let register = ledger.risk_register(date="2026-06-01")
+  inspect(register.length(), content="2")
+  inspect(register[0].material, content="motor")
+  inspect(register[0].band(), content="critical")
+  inspect(ledger.prioritized_materials(date="2026-06-01")[0], content="motor")
+  inspect(ledger.coverage_ratio(date="2026-06-01"), content="50")
+}
