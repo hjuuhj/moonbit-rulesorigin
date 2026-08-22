@@ -47,7 +47,7 @@ pub fn BenchmarkSummary::operation_per_node(
 
 ///|
 pub fn BenchmarkSummary::reproducible(self : BenchmarkSummary) -> Bool {
-  !self.has_machine_timing()
+  !self.has_machine_timing() && self.engine_executed() && self.all_passed()
 }
 
 ///|

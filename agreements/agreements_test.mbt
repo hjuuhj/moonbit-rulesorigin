@@ -193,3 +193,49 @@ test "catalog snapshot counts versions members and rule kinds" {
   inspect(snapshot.is_consistent(), content="true")
   inspect(catalog.semantic_fingerprint().length() > 0, content="true")
 }
+
+///|
+test "catalog detects same-day versions and resolves them deterministically" {
+  let catalog = @agreements.AgreementCatalog::new()
+  let first = @agreements.RuleSet::new(
+    agreement_id="TRADE",
+    version="1",
+    effective_date="2026-01-01",
+    members=["CN"],
+  )
+  let second = @agreements.RuleSet::new(
+    agreement_id="TRADE",
+    version="2",
+    effective_date="2026-01-01",
+    members=["CN"],
+  )
+  try! catalog.register(first)
+  try! catalog.register(second)
+  inspect(catalog.has_overlapping_dates(agreement_id="TRADE"), content="true")
+  inspect(
+    catalog.effective(agreement_id="TRADE", date="2026-01-02").version,
+    content="2",
+  )
+  inspect(
+    catalog.version_at_or_after(agreement_id="TRADE", date="2026-01-01"),
+    content="2",
+  )
+}
+
+///|
+test "catalog rejects malformed calendar dates" {
+  let catalog = @agreements.AgreementCatalog::new()
+  let bad = @agreements.RuleSet::new(
+    agreement_id="TRADE",
+    version="1",
+    effective_date="2026-99-99",
+    members=["CN"],
+  )
+  try catalog.register(bad) catch {
+    @agreements.CatalogError::InvalidDate(value) =>
+      inspect(value, content="2026-99-99")
+    _ => fail("unexpected catalog error")
+  } noraise {
+    _ => fail("expected invalid date error")
+  }
+}

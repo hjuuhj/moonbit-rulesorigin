@@ -6,6 +6,8 @@ The executable package is `cmd/rulesorigin` and the pure command logic lives in 
 
 `--demo` runs a deterministic end-to-end document embedded in the executable. It is the most portable installation smoke test because it has no shell quoting or file-system assumptions.
 
+`--benchmark` executes the built-in evaluator-backed benchmark fixture and prints deterministic status and operation counters. It is a smoke path for the benchmark harness, not a wall-clock performance claim.
+
 `--json <document>` parses exactly one structured document and emits one compact JSON decision. `--jsonl <document>...` evaluates each remaining argument independently and emits one decision per successful input. These two forms are intended for callers that already control argument escaping or call `cli.run` directly.
 
 `--help` prints the command contract. Unknown options and wrong argument counts return exit code 64. A JSON or domain error returns 65. The demo returns 70 only if an internal invariant unexpectedly fails.

@@ -27,7 +27,7 @@ pub fn AuditTrail::from_decision(
     missing_fields=decision.missing_fields(),
     source="evaluate.Decision",
   )
-  let sequence = 0
+  let mut sequence = 0
   for evaluation in decision.rule_evaluations() {
     let evidence_ids : Array[String] = []
     let subjects : Array[String] = []
@@ -53,6 +53,7 @@ pub fn AuditTrail::from_decision(
         action~,
       ),
     )
+    sequence = sequence + 1
   }
   trail
 }

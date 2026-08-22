@@ -16,8 +16,12 @@ pub fn AgreementCatalog::register(
   if ruleset.agreement_id == "" {
     raise CatalogError::EmptyAgreement(ruleset.version)
   }
-  if ruleset.effective_date.length() != 10 {
-    raise CatalogError::InvalidDate(ruleset.effective_date)
+  try @core.validate_date(ruleset.effective_date) catch {
+    @core.InputError::InvalidDate(value) =>
+      raise CatalogError::InvalidDate(value)
+    _ => raise CatalogError::InvalidDate(ruleset.effective_date)
+  } noraise {
+    _ => ()
   }
   let key = ruleset.agreement_id + "@" + ruleset.version
   for existing in self.entries {
@@ -71,7 +75,11 @@ pub fn AgreementCatalog::effective(
   for entry in self.entries {
     if entry.agreement_id == agreement_id && entry.effective_date <= date {
       if selected.effective_date == "" ||
-        entry.effective_date > selected.effective_date {
+        entry.effective_date > selected.effective_date ||
+        (
+          entry.effective_date == selected.effective_date &&
+          entry.version > selected.version
+        ) {
         selected = entry
       }
     }

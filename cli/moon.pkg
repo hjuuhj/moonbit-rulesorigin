@@ -1,3 +1,4 @@
 import {
   "hjuuhj/moonbit-rulesorigin/codec",
+  "hjuuhj/moonbit-rulesorigin/benchmarks",
 }

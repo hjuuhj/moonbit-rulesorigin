@@ -33,3 +33,12 @@ test "bundled demo is runnable" {
   inspect(result.exit_code, content="0")
   inspect(result.stdout.contains("Qualified"), content="true")
 }
+
+///|
+test "benchmark command executes the real evaluator fixture" {
+  let result = @cli.run(["--benchmark"])
+  inspect(result.exit_code, content="0")
+  inspect(result.stdout.contains("evaluate.Evaluator"), content="true")
+  inspect(result.stdout.contains("operations=20"), content="true")
+  inspect(result.stderr, content="")
+}

@@ -15,7 +15,10 @@ pub(all) struct BenchmarkReport {
 
 ///|
 pub fn BenchmarkReport::is_reproducible(self : BenchmarkReport) -> Bool {
-  self.signature.length() > 0 && self.case_count >= 0
+  self.signature.length() > 0 &&
+  self.case_count > 0 &&
+  self.failed_cases == 0 &&
+  self.operation_count > 0
 }
 
 ///|

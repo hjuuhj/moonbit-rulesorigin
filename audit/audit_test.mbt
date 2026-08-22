@@ -80,3 +80,52 @@ test "audit report exposes deterministic fingerprint and evidence coverage" {
   inspect(report.render_markdown().contains("Audit report"), content="true")
   inspect(report.action_count(), content="0")
 }
+
+///|
+test "audit trail assigns contiguous sequences to multiple evaluations" {
+  let first = @evaluate.RuleEvaluation::new(
+    rule_id="r1",
+    status=@evaluate.RuleStatus::Passed,
+    reason="passed",
+    evidence=[],
+  )
+  let second = @evaluate.RuleEvaluation::new(
+    rule_id="r2",
+    status=@evaluate.RuleStatus::Failed,
+    reason="failed",
+    evidence=[],
+  )
+  let decision = @evaluate.Decision::new(
+    final_status=@core.DecisionStatus::NotQualified,
+    evaluations=[first, second],
+    missing=[],
+  )
+  let report = @audit.AuditReport::from_trail(
+    @audit.AuditTrail::from_decision(run_id="multi", decision~),
+  )
+  inspect(report.entries()[0].sequence, content="0")
+  inspect(report.entries()[1].sequence, content="1")
+  inspect(report.sequence_is_contiguous(), content="true")
+}
+
+///|
+test "audit JSONL escapes structured text" {
+  let entry = @audit.AuditEntry::new(
+    sequence=0,
+    run_id="run\"1",
+    rule_id="r\\1",
+    subject="line\nsubject",
+    status="passed",
+    message="ok",
+    evidence_ids=[],
+  )
+  let report = @audit.AuditReport::new(
+    run_id="run\"1",
+    decision_status="qualified",
+    entries=[entry],
+    missing=[],
+  )
+  let line = report.render_json_lines()[0]
+  inspect(line.contains("run\\\"1"), content="true")
+  inspect(line.contains("line\\nsubject"), content="true")
+}

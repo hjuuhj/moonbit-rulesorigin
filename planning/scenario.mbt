@@ -6,8 +6,18 @@ pub fn Scenario::apply(
   if self.product_id == "" {
     raise ScenarioError::EmptyProduct(self.product_id)
   }
+  if self.total_units <= 0 ||
+    self.product_value_units < 0 ||
+    self.originating_units < 0 ||
+    self.threshold_basis_points < 0 ||
+    self.threshold_basis_points > 10000 {
+    raise ScenarioError::NegativeTotal("scenario totals or threshold")
+  }
   if substitution.id == "" || substitution.material_id == "" {
     raise ScenarioError::EmptyCandidate(substitution.id)
+  }
+  if substitution.lead_time_days < 0 {
+    raise ScenarioError::NegativeTotal("candidate lead time")
   }
   let new_total = self.total_units + substitution.delta_value_units
   let mut new_originating = self.originating_units
@@ -30,7 +40,7 @@ pub fn Scenario::apply(
     violations.push("supplier region is outside target policy")
   }
   if substitution.is_unknown() {
-    violations.push("candidate origin is unknown")
+    warnings.push("candidate origin is unknown")
   }
   if substitution.lead_time_days > 30 {
     warnings.push("candidate lead time exceeds 30 days")
@@ -41,7 +51,7 @@ pub fn Scenario::apply(
   {
     scenario_id: self.product_id,
     substitution_id: substitution.id,
-    qualified: violations.length() == 0,
+    qualified: violations.length() == 0 && !substitution.is_unknown(),
     rvc_basis_points: rvc,
     total_units: new_total,
     originating_units: new_originating,
@@ -59,7 +69,30 @@ pub fn Scenario::apply_many(
   let results : Array[ScenarioResult] = []
   for substitution in substitutions {
     try results.push(self.apply(substitution)) catch {
-      _ => results.push(ScenarioResult::empty())
+      ScenarioError::EmptyProduct(value) =>
+        results.push(
+          ScenarioResult::invalid(
+            scenario_id=self.product_id,
+            substitution_id=substitution.id,
+            message="invalid scenario: " + value,
+          ),
+        )
+      ScenarioError::EmptyCandidate(value) =>
+        results.push(
+          ScenarioResult::invalid(
+            scenario_id=self.product_id,
+            substitution_id=substitution.id,
+            message="invalid candidate: " + value,
+          ),
+        )
+      ScenarioError::NegativeTotal(value) =>
+        results.push(
+          ScenarioResult::invalid(
+            scenario_id=self.product_id,
+            substitution_id=substitution.id,
+            message="invalid numeric input: " + value,
+          ),
+        )
     } noraise {
       _ => ()
     }

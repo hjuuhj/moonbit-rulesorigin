@@ -21,9 +21,10 @@ test "benchmark runner reports expected failure cases without timing claims" {
   inspect(summary.failed_cases, content="1")
   inspect(summary.status_counts("qualified"), content="1")
   inspect(summary.status_counts("not_qualified"), content="1")
+  inspect(summary.render().contains("wall_clock=not-measured"), content="true")
   inspect(
-    summary.render().contains("wall_clock=caller-supplied"),
-    content="true",
+    summary.render(),
+    content="fixture=boundary-rvc cases=2 passed=1 failed=1 operations=4 engine=evaluate.Evaluator wall_clock=not-measured",
   )
 }
 
@@ -57,4 +58,15 @@ test "benchmark report exposes rates and reproducibility notes" {
   inspect(report.pass_rate, content="100")
   inspect(report.is_reproducible(), content="true")
   inspect(report.lines()[0], content="benchmark=small-real-world@2026.08")
+}
+
+///|
+test "benchmark runner executes the evaluator instead of echoing fixture expectations" {
+  let summary = @benchmarks.BenchmarkRunner::run(
+    @benchmarks.BenchmarkFixture::small(),
+  )
+  inspect(summary.engine_executed(), content="true")
+  inspect(summary.results()[0].engine_executed, content="true")
+  inspect(summary.operation_count, content="20")
+  inspect(summary.all_passed(), content="true")
 }

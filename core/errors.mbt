@@ -52,7 +52,37 @@ pub fn validate_code(value : String) -> String raise InputError {
 
 ///|
 pub fn validate_date(value : String) -> String raise InputError {
-  if value.length() != 10 {
+  let chars : Array[Char] = []
+  for c in value {
+    chars.push(c)
+  }
+  if chars.length() != 10 || chars[4] != '-' || chars[7] != '-' {
+    raise InputError::InvalidDate(value)
+  }
+  for index in 0..<chars.length() {
+    if index != 4 && index != 7 && !(chars[index] >= '0' && chars[index] <= '9') {
+      raise InputError::InvalidDate(value)
+    }
+  }
+  let year = (chars[0].to_int() - '0'.to_int()) * 1000 +
+    (chars[1].to_int() - '0'.to_int()) * 100 +
+    (chars[2].to_int() - '0'.to_int()) * 10 +
+    chars[3].to_int() -
+    '0'.to_int()
+  let month = (chars[5].to_int() - '0'.to_int()) * 10 +
+    chars[6].to_int() -
+    '0'.to_int()
+  let day = (chars[8].to_int() - '0'.to_int()) * 10 +
+    chars[9].to_int() -
+    '0'.to_int()
+  let leap = year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)
+  let maximum = match month {
+    1 | 3 | 5 | 7 | 8 | 10 | 12 => 31
+    4 | 6 | 9 | 11 => 30
+    2 => if leap { 29 } else { 28 }
+    _ => 0
+  }
+  if year == 0 || month < 1 || month > 12 || day < 1 || day > maximum {
     raise InputError::InvalidDate(value)
   }
   value

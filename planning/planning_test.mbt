@@ -175,3 +175,51 @@ test "portfolio ranking combines qualification, risk, and savings" {
   inspect(ranking[0].candidate_id, content="safe")
   inspect(portfolio.rank_lines()[0].contains("safe"), content="true")
 }
+
+///|
+test "unknown origin is insufficient information rather than failure" {
+  let base = @planning.Scenario::new(
+    product_id="router",
+    product_value_units=10000,
+    originating_units=8000,
+    total_units=10000,
+    threshold_basis_points=6000,
+    target_region="CN",
+  )
+  let result = try! base.apply(
+    @planning.Substitution::new(
+      id="unknown",
+      material_id="chip",
+      delta_value_units=0,
+      origin=@core.OriginStatus::Unknown,
+      region="CN",
+      supplier="supplier-a",
+    ),
+  )
+  inspect(result.status(), content="insufficient_information")
+  inspect(result.violations.length(), content="0")
+}
+
+///|
+test "apply_many preserves invalid candidate diagnostics" {
+  let base = @planning.Scenario::new(
+    product_id="router",
+    product_value_units=10000,
+    originating_units=8000,
+    total_units=10000,
+    threshold_basis_points=6000,
+    target_region="CN",
+  )
+  let results = base.apply_many([
+    @planning.Substitution::new(
+      id="",
+      material_id="chip",
+      delta_value_units=0,
+      origin=@core.OriginStatus::Originating,
+      region="CN",
+      supplier="supplier-a",
+    ),
+  ])
+  inspect(results.length(), content="1")
+  inspect(results[0].violations[0], content="invalid candidate: ")
+}

@@ -27,3 +27,14 @@ test "agreement keeps an explicit effective date" {
   )
   inspect(agreement.effective_date, content="2026-01-01")
 }
+
+///|
+test "date validation rejects impossible calendar dates" {
+  try validate_date("2026-99-99") catch {
+    InputError::InvalidDate(value) => inspect(value, content="2026-99-99")
+    _ => fail("unexpected date error")
+  } noraise {
+    _ => fail("expected invalid date error")
+  }
+  inspect(validate_date("2024-02-29"), content="2024-02-29")
+}

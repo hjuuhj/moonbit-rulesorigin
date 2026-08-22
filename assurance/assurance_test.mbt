@@ -199,3 +199,26 @@ test "declaration risk register prioritizes missing evidence" {
   inspect(ledger.prioritized_materials(date="2026-06-01")[0], content="motor")
   inspect(ledger.coverage_ratio(date="2026-06-01"), content="50")
 }
+
+///|
+test "declaration rejects malformed calendar dates" {
+  try
+    @assurance.DeclarationRecord::new(
+      id="bad-date",
+      supplier="supplier-a",
+      material_id="chip",
+      origin=@core.OriginStatus::Originating,
+      region="CN",
+      valid_from="2026-99-99",
+      valid_until=None,
+      evidence_ids=[],
+      confidence=80,
+    )
+  catch {
+    @assurance.DeclarationError::InvalidDate(value) =>
+      inspect(value, content="2026-99-99")
+    _ => fail("unexpected declaration error")
+  } noraise {
+    _ => fail("expected invalid date error")
+  }
+}

@@ -32,10 +32,11 @@ pub(all) struct BenchmarkCaseResult {
   observed_status : String
   operation_count : Int
   passed : Bool
+  engine_executed : Bool
   notes : Array[String]
 } derive(Eq, @debug.Debug)
 pub fn BenchmarkCaseResult::is_regression(Self) -> Bool
-pub fn BenchmarkCaseResult::new(case_id~ : String, expected_status~ : String, observed_status~ : String, operation_count~ : Int, notes~ : Array[String]) -> Self
+pub fn BenchmarkCaseResult::new(case_id~ : String, expected_status~ : String, observed_status~ : String, operation_count~ : Int, notes~ : Array[String], engine_executed? : Bool) -> Self
 pub fn BenchmarkCaseResult::notes_text(Self) -> String
 pub fn BenchmarkCaseResult::render(Self) -> String
 
@@ -136,6 +137,7 @@ pub fn BenchmarkSummary::all_passed(Self) -> Bool
 pub fn BenchmarkSummary::case(Self, String) -> BenchmarkCaseResult?
 pub fn BenchmarkSummary::case_signatures(Self) -> Array[String]
 pub fn BenchmarkSummary::digest(Self) -> BenchmarkDigest
+pub fn BenchmarkSummary::engine_executed(Self) -> Bool
 pub fn BenchmarkSummary::failed_case_ids(Self) -> Array[String]
 pub fn BenchmarkSummary::failure_ids(Self) -> Array[String]
 pub fn BenchmarkSummary::fixture_label(Self) -> String

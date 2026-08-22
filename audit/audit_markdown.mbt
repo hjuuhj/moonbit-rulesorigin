@@ -34,16 +34,32 @@ pub fn AuditReport::render_markdown(self : AuditReport) -> String {
 }
 
 ///|
+fn json_escape(value : String) -> String {
+  let builder = StringBuilder(size_hint=value.length() + 8)
+  for c in value {
+    match c {
+      '"' => builder.write_string("\\\"")
+      '\\' => builder.write_string("\\\\")
+      '\n' => builder.write_string("\\n")
+      '\r' => builder.write_string("\\r")
+      '\t' => builder.write_string("\\t")
+      _ => builder.write_char(c)
+    }
+  }
+  builder.to_string()
+}
+
+///|
 pub fn AuditReport::render_json_lines(self : AuditReport) -> Array[String] {
   let result : Array[String] = []
   for entry in self.entries_list {
     result.push(
       "{\"run_id\":\"" +
-      entry.run_id +
+      json_escape(entry.run_id) +
       "\",\"rule_id\":\"" +
-      entry.rule_id +
+      json_escape(entry.rule_id) +
       "\",\"subject\":\"" +
-      entry.subject +
+      json_escape(entry.subject) +
       "\",\"status\":\"" +
       entry.status +
       "\"}",

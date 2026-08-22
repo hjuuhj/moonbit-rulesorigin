@@ -14,6 +14,14 @@ if ($output -notmatch '"status"\s*:\s*"Qualified"') {
   throw "CLI output did not contain a Qualified decision: $output"
 }
 
+$benchmark = moon run cmd/rulesorigin -- --benchmark
+if ($LASTEXITCODE -ne 0) {
+  throw "benchmark CLI exited with $LASTEXITCODE"
+}
+if ($benchmark -notmatch 'operations=20' -or $benchmark -notmatch 'evaluate\.Evaluator') {
+  throw "benchmark CLI did not report evaluator-backed counters: $benchmark"
+}
+
 moon fmt --check
 moon check --target all --deny-warn
 moon test --target all --deny-warn

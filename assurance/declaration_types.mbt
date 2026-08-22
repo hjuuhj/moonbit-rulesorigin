@@ -67,17 +67,20 @@ pub fn DeclarationRecord::new(
   } else {
     material_id
   }
-  if valid_from.length() != 10 {
-    raise DeclarationError::InvalidDate(valid_from)
+  let from = @core.validate_date(valid_from) catch {
+    @core.InputError::InvalidDate(value) =>
+      raise DeclarationError::InvalidDate(value)
+    _ => raise DeclarationError::InvalidDate(valid_from)
   }
-  let from = valid_from
   let until = match valid_until {
-    Some(value) => {
-      if value.length() != 10 {
-        raise DeclarationError::InvalidDate(value)
-      }
-      Some(value)
-    }
+    Some(value) =>
+      Some(
+        @core.validate_date(value) catch {
+          @core.InputError::InvalidDate(bad) =>
+            raise DeclarationError::InvalidDate(bad)
+          _ => raise DeclarationError::InvalidDate(value)
+        },
+      )
     None => None
   }
   match until {

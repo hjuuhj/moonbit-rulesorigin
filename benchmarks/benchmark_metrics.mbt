@@ -5,6 +5,7 @@ pub(all) struct BenchmarkCaseResult {
   observed_status : String
   operation_count : Int
   passed : Bool
+  engine_executed : Bool
   notes : Array[String]
 } derive(Debug, Eq)
 
@@ -15,6 +16,7 @@ pub fn BenchmarkCaseResult::new(
   observed_status~ : String,
   operation_count~ : Int,
   notes~ : Array[String],
+  engine_executed? : Bool = false,
 ) -> BenchmarkCaseResult {
   {
     case_id,
@@ -22,6 +24,7 @@ pub fn BenchmarkCaseResult::new(
     observed_status,
     operation_count,
     passed: expected_status == observed_status,
+    engine_executed,
     notes: notes.copy(),
   }
 }
@@ -71,6 +74,19 @@ pub fn BenchmarkSummary::results(
 ///|
 pub fn BenchmarkSummary::has_machine_timing(self : BenchmarkSummary) -> Bool {
   self.caller_ticks is Some(_)
+}
+
+///|
+pub fn BenchmarkSummary::engine_executed(self : BenchmarkSummary) -> Bool {
+  if self.results_list.length() == 0 {
+    return false
+  }
+  for result in self.results_list {
+    if !result.engine_executed {
+      return false
+    }
+  }
+  true
 }
 
 ///|

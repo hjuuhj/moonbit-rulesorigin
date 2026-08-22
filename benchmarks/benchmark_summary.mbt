@@ -2,7 +2,7 @@
 pub fn BenchmarkSummary::render(self : BenchmarkSummary) -> String {
   let timing = match self.caller_ticks {
     Some(_) => "caller-supplied"
-    None => "caller-supplied"
+    None => "not-measured"
   }
   "fixture=" +
   self.fixture_name +
@@ -14,6 +14,7 @@ pub fn BenchmarkSummary::render(self : BenchmarkSummary) -> String {
   self.failed_cases.to_string() +
   " operations=" +
   self.operation_count.to_string() +
+  " engine=evaluate.Evaluator" +
   " wall_clock=" +
   timing
 }

@@ -165,6 +165,25 @@ pub fn ScenarioResult::empty() -> ScenarioResult {
 }
 
 ///|
+pub fn ScenarioResult::invalid(
+  scenario_id~ : String,
+  substitution_id~ : String,
+  message~ : String,
+) -> ScenarioResult {
+  {
+    scenario_id,
+    substitution_id,
+    qualified: false,
+    rvc_basis_points: 0,
+    total_units: 0,
+    originating_units: 0,
+    value_delta_units: 0,
+    violations: [message],
+    warnings: [],
+  }
+}
+
+///|
 pub fn ScenarioResult::risk_score(self : ScenarioResult) -> Int {
   let mut score = self.violations.length() * 50 + self.warnings.length() * 10
   if !self.qualified {

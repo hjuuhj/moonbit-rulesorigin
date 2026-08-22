@@ -18,6 +18,7 @@ fn help_text() -> String {
     #|  --json   evaluate one structured JSON document
     #|  --jsonl  evaluate each remaining argument as one JSON document
     #|  --demo   run the bundled structured example
+    #|  --benchmark  run the deterministic evaluator benchmark fixture
     #|  --help   show this help
   text
 }
@@ -109,6 +110,12 @@ pub fn run(args : Array[String]) -> CommandResult {
       value => value
     }
     return { exit_code: 0, stdout: output.to_json_string(), stderr: "" }
+  }
+  if args[0] == "--benchmark" {
+    let summary = @benchmarks.BenchmarkRunner::run(
+      @benchmarks.BenchmarkFixture::small(),
+    )
+    return { exit_code: 0, stdout: summary.render(), stderr: "" }
   }
   if args[0] == "--json" {
     if args.length() != 2 {

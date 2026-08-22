@@ -52,10 +52,15 @@ pub fn AgreementCatalog::has_overlapping_dates(
   self : AgreementCatalog,
   agreement_id~ : String,
 ) -> Bool {
-  let dates = self.effective_dates(agreement_id~)
-  for i in 0..<dates.length() {
-    for j in (i + 1)..<dates.length() {
-      if dates[i] == dates[j] {
+  let entries : Array[RuleSet] = []
+  for entry in self.entries {
+    if entry.agreement_id == agreement_id {
+      entries.push(entry)
+    }
+  }
+  for i in 0..<entries.length() {
+    for j in (i + 1)..<entries.length() {
+      if entries[i].effective_date == entries[j].effective_date {
         return true
       }
     }
@@ -83,7 +88,11 @@ pub fn AgreementCatalog::version_at_or_after(
   for entry in self.entries {
     if entry.agreement_id == agreement_id &&
       entry.effective_date >= date &&
-      (selected == "" || entry.effective_date < selected_date) {
+      (
+        selected == "" ||
+        entry.effective_date < selected_date ||
+        (entry.effective_date == selected_date && entry.version > selected)
+      ) {
       selected = entry.version
       selected_date = entry.effective_date
     }
