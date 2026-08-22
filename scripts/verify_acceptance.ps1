@@ -27,6 +27,9 @@ moon check --target all --deny-warn
 moon test --target all --deny-warn
 moon info
 & "$PSScriptRoot/normalize_generated_interfaces.ps1"
-git diff --exit-code
+git diff --exit-code -- '*.mbt' '*.mbti'
+if ($LASTEXITCODE -ne 0) {
+  throw "MoonBit source or generated interface files changed during acceptance verification"
+}
 
 Write-Output "RulesOrigin acceptance checks passed."

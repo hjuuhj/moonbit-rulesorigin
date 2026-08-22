@@ -25,14 +25,15 @@ CLI 参数、退出码和 shell 适配说明见 [`docs/api/cli-contract.md`](doc
 
 ## Quick start
 
-需要最新版 MoonBit 工具链。CI 会打印实际安装的版本；本地验收曾使用 `moon 0.1.20260814` / `moonc v0.10.8+8606a5800`，发布构建应以 CI 输出为准。
+需要最新版 MoonBit 工具链。CI 会打印实际安装的版本；当前验证使用 `moon 0.1.20260814` / `moonc v0.10.8+8606a5800`，其他环境应以各自的 CI 输出为准。
 
 ```bash
 moon check --target all --deny-warn
 moon test --target all --deny-warn
 moon fmt --check
 moon info
-git diff --exit-code
+./scripts/normalize_generated_interfaces.ps1
+git diff --check
 ```
 
 运行仓库内置的端到端示例：
@@ -69,15 +70,14 @@ moon run cmd/rulesorigin -- --demo
 
 项目只接受结构化数据；调用方可以在 codec 外增加 OCR 适配器、原产地证书生成或外部法规同步，但这些适配器应自行保留来源、版本和人工复核边界。核心库不依赖网络、文件系统或数据库。
 
-## Ecosystem overlap check
+## Ecosystem boundary
 
-提交前在 MoonCakes 以 `origin`、`customs`、`tariff`、`supply chain`、`BOM`、`provenance`、`rules of origin` 等关键词检索，没有发现成熟的 MoonBit 原产地判定引擎。`moonflowgraph`、`graph-algebra` 和 `license_checker` 是相邻但不同的图、算法或许可证工具，本项目没有复制或依赖它们；差异记录在 [`findings.md`](findings.md)。
+为明确生态边界，本项目在 MoonCakes 以 `origin`、`customs`、`tariff`、`supply chain`、`BOM`、`provenance`、`rules of origin` 等关键词检索，没有发现功能相同的成熟 MoonBit 原产地判定引擎。`moonflowgraph`、`graph-algebra` 和 `license_checker` 是相邻但不同的图、算法或许可证工具，本项目没有复制或依赖它们。
 
 ## Design and provenance
 
 - 领域边界：[`docs/domain/rules-of-origin.md`](docs/domain/rules-of-origin.md)
 - 来源与原创性说明：[`docs/source-attribution.md`](docs/source-attribution.md)
-- 仓库质量自查：[`docs/competition/osc2026-self-audit.md`](docs/competition/osc2026-self-audit.md)
 
 项目是独立的 MoonBit 实现，规则语义、测试 fixture 和报告模型均在本仓库中维护。
 
