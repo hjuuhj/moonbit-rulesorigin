@@ -65,3 +65,82 @@ test "scenario reports missing candidates and hard constraints" {
   )
   inspect(result.rvc_basis_points, content="0")
 }
+
+///|
+test "portfolio filters qualifying candidates and computes a risk budget" {
+  let base = @planning.Scenario::new(
+    product_id="router",
+    product_value_units=10000,
+    originating_units=8000,
+    total_units=10000,
+    threshold_basis_points=6000,
+    target_region="CN",
+    allowed_regions=["CN", "JP"],
+  )
+  let first = try! base.apply(
+    @planning.Substitution::new(
+      id="p-cn",
+      material_id="chip",
+      delta_value_units=-100,
+      origin=@core.OriginStatus::Originating,
+      region="CN",
+      supplier="a",
+    ),
+  )
+  let second = try! base.apply(
+    @planning.Substitution::new(
+      id="p-jp",
+      material_id="chip",
+      delta_value_units=200,
+      origin=@core.OriginStatus::Originating,
+      region="JP",
+      supplier="b",
+    ),
+  )
+  let portfolio = @planning.ScenarioPortfolio::new(id="router-options")
+  portfolio.add(first)
+  portfolio.add(second)
+  inspect(portfolio.qualified().length(), content="2")
+  inspect(portfolio.best_saving().substitution_id, content="p-cn")
+  inspect(portfolio.within_risk(maximum=0).length(), content="2")
+  inspect(portfolio.summary().candidate_count, content="2")
+}
+
+///|
+test "portfolio pareto frontier keeps non-dominated sourcing options" {
+  let portfolio = @planning.ScenarioPortfolio::new(id="frontier")
+  portfolio.add({
+    scenario_id: "router",
+    substitution_id: "fast",
+    qualified: true,
+    rvc_basis_points: 7000,
+    total_units: 10000,
+    originating_units: 7000,
+    value_delta_units: 100,
+    violations: [],
+    warnings: [],
+  })
+  portfolio.add({
+    scenario_id: "router",
+    substitution_id: "cheap",
+    qualified: true,
+    rvc_basis_points: 6500,
+    total_units: 10000,
+    originating_units: 6500,
+    value_delta_units: -200,
+    violations: [],
+    warnings: [],
+  })
+  portfolio.add({
+    scenario_id: "router",
+    substitution_id: "dominated",
+    qualified: true,
+    rvc_basis_points: 6400,
+    total_units: 10000,
+    originating_units: 6400,
+    value_delta_units: 50,
+    violations: [],
+    warnings: [],
+  })
+  inspect(portfolio.pareto_frontier().length(), content="2")
+}

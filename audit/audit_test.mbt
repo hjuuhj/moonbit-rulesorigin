@@ -57,3 +57,26 @@ test "audit report sorts entries and counts statuses" {
   inspect(report.status_count("failed"), content="1")
   inspect(report.is_blocking(), content="true")
 }
+
+///|
+test "audit report exposes deterministic fingerprint and evidence coverage" {
+  let entry = @audit.AuditEntry::new(
+    sequence=1,
+    run_id="run-3",
+    rule_id="rvc",
+    subject="board",
+    status="passed",
+    message="threshold met",
+    evidence_ids=["ev-board"],
+  )
+  let report = @audit.AuditReport::new(
+    run_id="run-3",
+    decision_status="qualified",
+    entries=[entry],
+    missing=[],
+  )
+  inspect(report.evidence_coverage(), content="100")
+  inspect(report.fingerprint().contains("run-3"), content="true")
+  inspect(report.render_markdown().contains("Audit report"), content="true")
+  inspect(report.action_count(), content="0")
+}

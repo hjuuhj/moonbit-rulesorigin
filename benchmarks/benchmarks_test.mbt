@@ -26,3 +26,12 @@ test "benchmark runner reports expected failure cases without timing claims" {
     content="true",
   )
 }
+
+///|
+test "benchmark fixture validation exposes operation mismatches" {
+  let fixture = @benchmarks.BenchmarkFixture::boundary_rvc()
+  inspect(fixture.validation_issues().length(), content="1")
+  let summary = @benchmarks.BenchmarkRunner::run(fixture)
+  inspect(summary.regression_rate(), content="5000")
+  inspect(summary.operation_mismatch_count(), content="1")
+}

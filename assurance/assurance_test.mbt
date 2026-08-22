@@ -96,3 +96,69 @@ test "declaration ledger rejects duplicate ids and invalid periods" {
     _ => fail("expected invalid period error")
   }
 }
+
+///|
+test "declaration quality queries expose supplier and region readiness" {
+  let ledger = @assurance.DeclarationLedger::new(audit_date="2026-06-01")
+  try! ledger.add(
+    try! @assurance.DeclarationRecord::new(
+      id="decl-ready",
+      supplier="supplier-a",
+      material_id="board",
+      origin=@core.OriginStatus::Originating,
+      region="CN",
+      valid_from="2026-01-01",
+      valid_until=None,
+      evidence_ids=["ev-ready"],
+      confidence=95,
+    ),
+  )
+  try! ledger.add(
+    try! @assurance.DeclarationRecord::new(
+      id="decl-weak",
+      supplier="supplier-a",
+      material_id="wire",
+      origin=@core.OriginStatus::Unknown,
+      region="JP",
+      valid_from="2026-01-01",
+      valid_until=None,
+      evidence_ids=[],
+      confidence=20,
+    ),
+  )
+  inspect(
+    ledger.supplier_quality(supplier="supplier-a", date="2026-06-01"),
+    content="57",
+  )
+  inspect(
+    ledger.materials_by_region(region="CN", date="2026-06-01").length(),
+    content="1",
+  )
+  inspect(ledger.export_rows(date="2026-06-01").length(), content="2")
+  inspect(ledger.status_counts(date="2026-06-01").unknown, content="1")
+}
+
+///|
+test "declaration timeline reports expiration and coverage gaps" {
+  let ledger = @assurance.DeclarationLedger::new(audit_date="2026-06-01")
+  try! ledger.add(
+    try! @assurance.DeclarationRecord::new(
+      id="decl-short",
+      supplier="supplier-a",
+      material_id="motor",
+      origin=@core.OriginStatus::Originating,
+      region="CN",
+      valid_from="2026-01-01",
+      valid_until=Some("2026-03-31"),
+      evidence_ids=["ev-1"],
+      confidence=80,
+    ),
+  )
+  inspect(ledger.expiring_before(date="2026-04-01").length(), content="1")
+  inspect(
+    ledger
+    .coverage_gaps(material_id="motor", dates=["2026-03-01", "2026-04-01"])
+    .length(),
+    content="1",
+  )
+}

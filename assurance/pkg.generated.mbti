@@ -30,6 +30,17 @@ pub(all) struct DeclarationConflict {
 } derive(Eq, @debug.Debug)
 pub fn DeclarationConflict::new(material_id~ : String, left~ : DeclarationRecord, right~ : DeclarationRecord) -> Self
 
+pub(all) struct DeclarationInterval {
+  declaration_id : String
+  material_id : String
+  start_date : String
+  end_date : String?
+  supplier : String
+} derive(Eq, @debug.Debug)
+pub fn DeclarationInterval::contains(Self, String) -> Bool
+pub fn DeclarationInterval::label(Self) -> String
+pub fn DeclarationInterval::overlaps(Self, Self) -> Bool
+
 pub(all) struct DeclarationIssue {
   kind : DeclarationIssueKind
   severity : IssueSeverity
@@ -54,6 +65,7 @@ pub(all) struct DeclarationLedger {
 }
 pub fn DeclarationLedger::active_for(Self, material_id~ : String, date~ : String) -> Array[DeclarationRecord]
 pub fn DeclarationLedger::active_for_supplier(Self, supplier~ : String, date~ : String) -> Array[DeclarationRecord]
+pub fn DeclarationLedger::active_on_every(Self, material_id~ : String, dates~ : Array[String]) -> Bool
 pub fn DeclarationLedger::add(Self, DeclarationRecord) -> Unit raise DeclarationError
 pub fn DeclarationLedger::all(Self) -> Array[DeclarationRecord]
 pub fn DeclarationLedger::all_issues(Self, date~ : String) -> Array[DeclarationIssue]
@@ -64,26 +76,50 @@ pub fn DeclarationLedger::conflicts_for(Self, material_id~ : String, date~ : Str
 pub fn DeclarationLedger::consistent_for(Self, material_id~ : String, date~ : String) -> Bool
 pub fn DeclarationLedger::count(Self) -> Int
 pub fn DeclarationLedger::coverage_for(Self, material_id~ : String, date~ : String) -> Bool
+pub fn DeclarationLedger::coverage_gaps(Self, material_id~ : String, dates~ : Array[String]) -> Array[String]
 pub fn DeclarationLedger::evidence_ids_for(Self, material_id~ : String, date~ : String) -> Array[String]
 pub fn DeclarationLedger::expired(Self, date~ : String) -> Array[DeclarationRecord]
+pub fn DeclarationLedger::expiring_before(Self, date~ : String) -> Array[DeclarationRecord]
+pub fn DeclarationLedger::export_csv(Self, date~ : String) -> String
+pub fn DeclarationLedger::export_header() -> String
+pub fn DeclarationLedger::export_material(Self, material_id~ : String, date~ : String) -> Array[String]
+pub fn DeclarationLedger::export_quality_line(Self, date~ : String) -> String
+pub fn DeclarationLedger::export_review_queue(Self, date~ : String) -> Array[String]
+pub fn DeclarationLedger::export_rows(Self, date~ : String) -> Array[String]
+pub fn DeclarationLedger::export_supplier(Self, supplier~ : String, date~ : String) -> Array[String]
 pub fn DeclarationLedger::find(Self, String) -> DeclarationRecord?
 pub fn DeclarationLedger::has_non_originating(Self, material_id~ : String, date~ : String) -> Bool
 pub fn DeclarationLedger::has_originating(Self, material_id~ : String, date~ : String) -> Bool
+pub fn DeclarationLedger::intervals(Self) -> Array[DeclarationInterval]
 pub fn DeclarationLedger::issues_for(Self, material_id~ : String, date~ : String) -> Array[DeclarationIssue]
 pub fn DeclarationLedger::low_confidence(Self, material_id~ : String, date~ : String, minimum~ : Int) -> Array[DeclarationRecord]
 pub fn DeclarationLedger::materials(Self) -> Array[String]
+pub fn DeclarationLedger::materials_by_region(Self, region~ : String, date~ : String) -> Array[String]
 pub fn DeclarationLedger::missing_evidence(Self, material_id~ : String, date~ : String) -> Array[DeclarationRecord]
 pub fn DeclarationLedger::needs_review(Self, date~ : String) -> Array[String]
 pub fn DeclarationLedger::new(audit_date~ : String) -> Self
 pub fn DeclarationLedger::origin_status(Self, material_id~ : String, date~ : String) -> @core.OriginStatus
 pub fn DeclarationLedger::originating_materials(Self, date~ : String) -> Array[String]
+pub fn DeclarationLedger::overlap_pairs(Self, material_id~ : String) -> Array[(String, String)]
+pub fn DeclarationLedger::policy_ready(Self, date~ : String, policy~ : ReviewPolicy) -> Bool
+pub fn DeclarationLedger::policy_score(Self, date~ : String, policy~ : ReviewPolicy) -> Int
 pub fn DeclarationLedger::ready_materials(Self, date~ : String) -> Array[String]
+pub fn DeclarationLedger::ready_suppliers(Self, date~ : String) -> Array[String]
 pub fn DeclarationLedger::records_for_supplier_and_material(Self, supplier~ : String, material_id~ : String) -> Array[DeclarationRecord]
+pub fn DeclarationLedger::regions_by_supplier(Self, supplier~ : String, date~ : String) -> Array[String]
 pub fn DeclarationLedger::regions_for(Self, material_id~ : String, date~ : String) -> Array[String]
 pub fn DeclarationLedger::remove(Self, String) -> Bool
 pub fn DeclarationLedger::replace(Self, DeclarationRecord) -> Bool
+pub fn DeclarationLedger::review_decision(Self, material_id~ : String, date~ : String, policy~ : ReviewPolicy) -> ReviewDecision
+pub fn DeclarationLedger::review_queue_by_policy(Self, date~ : String, policy~ : ReviewPolicy) -> Array[String]
+pub fn DeclarationLedger::review_suppliers(Self, date~ : String) -> Array[String]
+pub fn DeclarationLedger::status_counts(Self, date~ : String) -> OriginCounts
 pub fn DeclarationLedger::summary(Self, date~ : String) -> DeclarationSummary
+pub fn DeclarationLedger::supplier_evidence_rate(Self, supplier~ : String, date~ : String) -> Int
+pub fn DeclarationLedger::supplier_quality(Self, supplier~ : String, date~ : String) -> Int
 pub fn DeclarationLedger::suppliers(Self) -> Array[String]
+pub fn DeclarationLedger::suppliers_during(Self, material_id~ : String, date~ : String) -> Array[String]
+pub fn DeclarationLedger::timeline_for(Self, material_id~ : String) -> Array[DeclarationInterval]
 pub fn DeclarationLedger::unknown_materials(Self, date~ : String) -> Array[String]
 
 pub(all) struct DeclarationRecord {
@@ -122,6 +158,35 @@ pub(all) enum IssueSeverity {
   Warning
   Error
 } derive(Eq, @debug.Debug)
+
+pub(all) struct OriginCounts {
+  mut originating : Int
+  mut non_originating : Int
+  mut unknown : Int
+  mut active : Int
+  mut with_evidence : Int
+} derive(Eq, @debug.Debug)
+pub fn OriginCounts::empty() -> Self
+pub fn OriginCounts::evidence_rate(Self) -> Int
+pub fn OriginCounts::is_complete(Self) -> Bool
+pub fn OriginCounts::originating_rate(Self) -> Int
+
+pub(all) enum ReviewDecision {
+  Accept
+  AcceptWithWarning
+  RequestEvidence
+  RejectConflict
+} derive(Eq, @debug.Debug)
+pub fn ReviewDecision::label(Self) -> String
+
+pub(all) struct ReviewPolicy {
+  minimum_confidence : Int
+  require_evidence : Bool
+  reject_conflict : Bool
+  allowed_regions : Array[String]
+} derive(Eq, @debug.Debug)
+pub fn ReviewPolicy::allows_region(Self, String) -> Bool
+pub fn ReviewPolicy::new(minimum_confidence~ : Int, require_evidence~ : Bool, reject_conflict~ : Bool, allowed_regions~ : Array[String]) -> Self
 
 // Type aliases
 

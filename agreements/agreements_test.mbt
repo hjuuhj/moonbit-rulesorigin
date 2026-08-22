@@ -89,3 +89,69 @@ test "catalog rejects duplicate versions and reports date gaps" {
     content="false",
   )
 }
+
+///|
+test "catalog compatibility and coverage queries are deterministic" {
+  let catalog = @agreements.AgreementCatalog::new()
+  let first = @agreements.RuleSet::new(
+    agreement_id="TRADE",
+    version="1",
+    effective_date="2026-01-01",
+    members=["CN", "JP"],
+  )
+  try! first.add_rule(
+    @agreements.RuleDescriptor::new(
+      id="rvc",
+      kind="rvc",
+      threshold_basis_points=4000,
+    ),
+  )
+  try! catalog.register(first)
+  let second = @agreements.RuleSet::new(
+    agreement_id="TRADE",
+    version="2",
+    effective_date="2026-04-01",
+    members=["CN", "JP", "KR"],
+  )
+  try! second.add_rule(
+    @agreements.RuleDescriptor::new(
+      id="rvc",
+      kind="rvc",
+      threshold_basis_points=4000,
+    ),
+  )
+  try! second.add_rule(@agreements.RuleDescriptor::new(id="cth", kind="cth"))
+  try! catalog.register(second)
+  let compatibility = catalog.compatibility(
+    agreement_id="TRADE",
+    version="2",
+    required_members=["CN", "KR"],
+    required_rule_kinds=["rvc", "cth"],
+  )
+  inspect(compatibility.compatible, content="true")
+  inspect(compatibility.missing_members.length(), content="0")
+  inspect(
+    catalog.rule_coverage(agreement_id="TRADE", version="2", kind="rvc"),
+    content="1",
+  )
+  inspect(
+    catalog.next_effective_date(agreement_id="TRADE", date="2026-01-01"),
+    content="2026-04-01",
+  )
+}
+
+///|
+test "catalog validation catches unpublishable rule sets" {
+  let catalog = @agreements.AgreementCatalog::new()
+  let ruleset = @agreements.RuleSet::new(
+    agreement_id="BAD",
+    version="1",
+    effective_date="2026-01-01",
+    members=[],
+  )
+  try! catalog.register(ruleset)
+  let issues = catalog.validation_issues()
+  inspect(issues.length(), content="2")
+  inspect(catalog.errors().length(), content="1")
+  inspect(catalog.is_publishable(), content="false")
+}
