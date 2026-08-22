@@ -23,6 +23,8 @@ pub(all) struct AgreementCatalog {
 }
 pub fn AgreementCatalog::agreement_ids(Self) -> Array[String]
 pub fn AgreementCatalog::all(Self) -> Array[RuleSet]
+pub fn AgreementCatalog::all_rule_kinds(Self, agreement_id~ : String) -> Array[String]
+pub fn AgreementCatalog::catalog_member_union(Self) -> Array[String]
 pub fn AgreementCatalog::changed_rule_count(Self, agreement_id~ : String, left_version~ : String, right_version~ : String) -> Int
 pub fn AgreementCatalog::compare(Self, agreement_id~ : String, left_version~ : String, right_version~ : String) -> RuleSetDiff
 pub fn AgreementCatalog::compatibility(Self, agreement_id~ : String, version~ : String, required_members~ : Array[String], required_rule_kinds~ : Array[String]) -> CompatibilityReport
@@ -36,24 +38,54 @@ pub fn AgreementCatalog::has_gap(Self, agreement_id~ : String, date~ : String) -
 pub fn AgreementCatalog::has_overlapping_dates(Self, agreement_id~ : String) -> Bool
 pub fn AgreementCatalog::is_publishable(Self) -> Bool
 pub fn AgreementCatalog::latest(Self, agreement_id~ : String) -> RuleSet
+pub fn AgreementCatalog::member_intersection(Self, agreement_id~ : String) -> Array[String]
 pub fn AgreementCatalog::member_matrix(Self, agreement_id~ : String, versions~ : Array[String]) -> Array[(String, Array[String])]
+pub fn AgreementCatalog::member_union(Self, agreement_id~ : String) -> Array[String]
 pub fn AgreementCatalog::new() -> Self
 pub fn AgreementCatalog::next_effective_date(Self, agreement_id~ : String, date~ : String) -> String
 pub fn AgreementCatalog::previous_effective_date(Self, agreement_id~ : String, date~ : String) -> String
+pub fn AgreementCatalog::publishable_ids(Self) -> Array[String]
 pub fn AgreementCatalog::register(Self, RuleSet) -> Unit raise CatalogError
 pub fn AgreementCatalog::release_notes(Self) -> Array[String]
+pub fn AgreementCatalog::release_plan(Self, agreement_id~ : String) -> ReleasePlan
+pub fn AgreementCatalog::release_plans(Self) -> Array[ReleasePlan]
+pub fn AgreementCatalog::release_summary(Self) -> String
+pub fn AgreementCatalog::rule_change_summary(Self, agreement_id~ : String) -> Array[String]
 pub fn AgreementCatalog::rule_coverage(Self, agreement_id~ : String, version~ : String, kind~ : String) -> Int
 pub fn AgreementCatalog::rule_ids_by_version(Self, agreement_id~ : String, versions~ : Array[String]) -> Array[(String, Array[String])]
+pub fn AgreementCatalog::rule_kind_summary(Self, agreement_id~ : String, kind~ : String) -> RuleKindSummary
+pub fn AgreementCatalog::rule_kind_union(Self) -> Array[String]
 pub fn AgreementCatalog::rules_for(Self, agreement_id~ : String, version~ : String, kind~ : String) -> Array[RuleDescriptor]
+pub fn AgreementCatalog::semantic_fingerprint(Self) -> String
+pub fn AgreementCatalog::snapshot(Self) -> CatalogSnapshot
+pub fn AgreementCatalog::snapshot_lines(Self) -> Array[String]
 pub fn AgreementCatalog::stable_rule_ids(Self, agreement_id~ : String, left_version~ : String, right_version~ : String) -> Array[String]
 pub fn AgreementCatalog::summary(Self) -> CatalogSummary
 pub fn AgreementCatalog::validation_issues(Self) -> Array[CatalogValidationIssue]
 pub fn AgreementCatalog::version_at_or_after(Self, agreement_id~ : String, date~ : String) -> String
 pub fn AgreementCatalog::version_at_or_before(Self, agreement_id~ : String, date~ : String) -> String
+pub fn AgreementCatalog::version_chain(Self, agreement_id~ : String) -> Array[String]
 pub fn AgreementCatalog::versions(Self, agreement_id~ : String) -> Array[String]
 pub fn AgreementCatalog::versions_after(Self, agreement_id~ : String, date~ : String) -> Array[String]
 pub fn AgreementCatalog::versions_before_or_on(Self, agreement_id~ : String, date~ : String) -> Array[String]
+pub fn AgreementCatalog::versions_with_member(Self, String) -> Array[String]
+pub fn AgreementCatalog::versions_with_rule_kind(Self, String) -> Array[String]
 pub fn AgreementCatalog::warnings(Self) -> Array[CatalogValidationIssue]
+
+pub(all) struct CatalogSnapshot {
+  agreement_count : Int
+  version_count : Int
+  member_count : Int
+  rule_count : Int
+  rule_kind_count : Int
+  earliest_date : String
+  latest_date : String
+  fingerprint : String
+} derive(Eq, @debug.Debug)
+pub fn CatalogSnapshot::date_span(Self) -> String
+pub fn CatalogSnapshot::is_consistent(Self) -> Bool
+pub fn CatalogSnapshot::is_empty(Self) -> Bool
+pub fn CatalogSnapshot::label(Self) -> String
 
 pub(all) struct CatalogSummary {
   agreements : Int
@@ -88,6 +120,31 @@ pub fn CompatibilityReport::has_extra_rules(Self) -> Bool
 pub fn CompatibilityReport::message(Self) -> String
 pub fn CompatibilityReport::missing_count(Self) -> Int
 
+pub(all) struct ReleaseCheck {
+  id : String
+  passed : Bool
+  severity : String
+  message : String
+} derive(Eq, @debug.Debug)
+pub fn ReleaseCheck::action(Self) -> String
+pub fn ReleaseCheck::label(Self) -> String
+pub fn ReleaseCheck::new(id~ : String, passed~ : Bool, severity~ : String, message~ : String) -> Self
+
+pub(all) struct ReleasePlan {
+  agreement_id : String
+  latest_version : String
+  effective_date : String
+  checks : Array[ReleaseCheck]
+  notes : Array[String]
+} derive(Eq, @debug.Debug)
+pub fn ReleasePlan::action_lines(Self) -> Array[String]
+pub fn ReleasePlan::check_labels(Self) -> Array[String]
+pub fn ReleasePlan::failed_checks(Self) -> Array[ReleaseCheck]
+pub fn ReleasePlan::has_severity(Self, String) -> Bool
+pub fn ReleasePlan::is_ready(Self) -> Bool
+pub fn ReleasePlan::passed_count(Self) -> Int
+pub fn ReleasePlan::summary(Self) -> String
+
 pub(all) struct RuleDescriptor {
   id : String
   kind : String
@@ -100,6 +157,16 @@ pub(all) struct RuleDescriptor {
 } derive(Eq, @debug.Debug)
 pub fn RuleDescriptor::new(id~ : String, kind~ : String, threshold_basis_points? : Int, formula? : String, required_kinds? : Array[String], required_region? : String, forbidden_kinds? : Array[String], exceptions? : Array[String]) -> Self raise CatalogError
 pub fn RuleDescriptor::same_as(Self, Self) -> Bool
+
+pub(all) struct RuleKindSummary {
+  kind : String
+  versions_present : Int
+  total_rules : Int
+  minimum_threshold : Int
+  maximum_threshold : Int
+} derive(Eq, @debug.Debug)
+pub fn RuleKindSummary::is_stable(Self) -> Bool
+pub fn RuleKindSummary::threshold_span(Self) -> Int
 
 pub(all) struct RuleSet {
   agreement_id : String
@@ -122,9 +189,11 @@ pub fn RuleSet::has_rule(Self, String) -> Bool
 pub fn RuleSet::kind_counts(Self) -> Array[(String, Int)]
 pub fn RuleSet::member_count(Self) -> Int
 pub fn RuleSet::new(agreement_id~ : String, version~ : String, effective_date~ : String, members~ : Array[String], note? : String) -> Self
+pub fn RuleSet::region_policy_label(Self) -> String
 pub fn RuleSet::rule(Self, String) -> RuleDescriptor?
 pub fn RuleSet::rule_count(Self) -> Int
 pub fn RuleSet::rule_ids(Self) -> Array[String]
+pub fn RuleSet::rule_profile(Self) -> String
 pub fn RuleSet::rules_of_kind(Self, kind~ : String) -> Array[RuleDescriptor]
 pub fn RuleSet::rules_with_threshold(Self, minimum~ : Int) -> Array[RuleDescriptor]
 

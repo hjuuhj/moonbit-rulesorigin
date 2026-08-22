@@ -39,6 +39,19 @@ pub fn BenchmarkCaseResult::new(case_id~ : String, expected_status~ : String, ob
 pub fn BenchmarkCaseResult::notes_text(Self) -> String
 pub fn BenchmarkCaseResult::render(Self) -> String
 
+pub(all) struct BenchmarkDigest {
+  fixture_name : String
+  fixture_version : String
+  case_count : Int
+  passed_cases : Int
+  failed_cases : Int
+  operation_count : Int
+  signature : String
+} derive(Eq, @debug.Debug)
+pub fn BenchmarkDigest::has_failures(Self) -> Bool
+pub fn BenchmarkDigest::label(Self) -> String
+pub fn BenchmarkDigest::same_as(Self, Self) -> Bool
+
 pub(all) struct BenchmarkFixture {
   name : String
   version : String
@@ -47,6 +60,8 @@ pub(all) struct BenchmarkFixture {
 } derive(Eq, @debug.Debug)
 pub fn BenchmarkFixture::boundary_rvc() -> Self
 pub fn BenchmarkFixture::case(Self, String) -> BenchmarkCase?
+pub fn BenchmarkFixture::case_ids_by_work(Self) -> Array[String]
+pub fn BenchmarkFixture::case_labels(Self) -> Array[String]
 pub fn BenchmarkFixture::case_operation_total(Self, Array[String]) -> Int
 pub fn BenchmarkFixture::cases(Self) -> Array[BenchmarkCase]
 pub fn BenchmarkFixture::conflict_declarations() -> Self
@@ -62,6 +77,7 @@ pub fn BenchmarkFixture::node_count(Self) -> Int
 pub fn BenchmarkFixture::node_histogram(Self) -> Array[(Int, Int)]
 pub fn BenchmarkFixture::operation_mismatch_count(Self) -> Int
 pub fn BenchmarkFixture::procurement_options() -> Self
+pub fn BenchmarkFixture::report_header(Self) -> String
 pub fn BenchmarkFixture::rule_count(Self) -> Int
 pub fn BenchmarkFixture::small() -> Self
 pub fn BenchmarkFixture::status_counts(Self, String) -> Int
@@ -71,6 +87,29 @@ pub fn BenchmarkFixture::valid(Self) -> Bool
 pub fn BenchmarkFixture::validation_issues(Self) -> Array[String]
 pub fn BenchmarkFixture::version(Self) -> String
 pub fn BenchmarkFixture::with_metadata(Self, String, String) -> Self
+pub fn BenchmarkFixture::work_units_by_case(Self) -> Array[(String, Int)]
+
+pub(all) struct BenchmarkReport {
+  fixture_name : String
+  fixture_version : String
+  status : String
+  case_count : Int
+  passed_cases : Int
+  failed_cases : Int
+  pass_rate : Int
+  operation_count : Int
+  throughput : Int
+  signature : String
+  notes : Array[String]
+} derive(Eq, @debug.Debug)
+pub fn BenchmarkReport::diff(Self, Self) -> Array[String]
+pub fn BenchmarkReport::failure_lines(Self) -> Array[String]
+pub fn BenchmarkReport::has_quality_gate(Self) -> Bool
+pub fn BenchmarkReport::is_reproducible(Self) -> Bool
+pub fn BenchmarkReport::label(Self) -> String
+pub fn BenchmarkReport::lines(Self) -> Array[String]
+pub fn BenchmarkReport::matches(Self, Self) -> Bool
+pub fn BenchmarkReport::summary(Self) -> String
 
 pub(all) struct BenchmarkRunner {
   name : String
@@ -89,19 +128,29 @@ pub(all) struct BenchmarkSummary {
   results_list : Array[BenchmarkCaseResult]
   caller_ticks : Int?
 } derive(Eq, @debug.Debug)
+pub fn BenchmarkSummary::acceptance_lines(Self) -> Array[String]
 pub fn BenchmarkSummary::acceptance_message(Self) -> String
+pub fn BenchmarkSummary::acceptance_status(Self) -> String
 pub fn BenchmarkSummary::accuracy_basis_points(Self) -> Int
 pub fn BenchmarkSummary::all_passed(Self) -> Bool
 pub fn BenchmarkSummary::case(Self, String) -> BenchmarkCaseResult?
+pub fn BenchmarkSummary::case_signatures(Self) -> Array[String]
+pub fn BenchmarkSummary::digest(Self) -> BenchmarkDigest
+pub fn BenchmarkSummary::failed_case_ids(Self) -> Array[String]
 pub fn BenchmarkSummary::failure_ids(Self) -> Array[String]
 pub fn BenchmarkSummary::fixture_label(Self) -> String
 pub fn BenchmarkSummary::has_machine_timing(Self) -> Bool
+pub fn BenchmarkSummary::is_operation_stable(Self, BenchmarkFixture) -> Bool
 pub fn BenchmarkSummary::message(Self) -> String
+pub fn BenchmarkSummary::operation_delta(Self, BenchmarkFixture) -> Int
 pub fn BenchmarkSummary::operation_density(Self) -> Int
 pub fn BenchmarkSummary::operation_mismatch_count(Self) -> Int
 pub fn BenchmarkSummary::operation_per_node(Self, Int) -> Int
 pub fn BenchmarkSummary::regression_rate(Self) -> Int
 pub fn BenchmarkSummary::render(Self) -> String
+pub fn BenchmarkSummary::replay_lines(Self) -> Array[String]
+pub fn BenchmarkSummary::replay_message(Self, Self) -> String
+pub fn BenchmarkSummary::report(Self) -> BenchmarkReport
 pub fn BenchmarkSummary::reproducible(Self) -> Bool
 pub fn BenchmarkSummary::results(Self) -> Array[BenchmarkCaseResult]
 pub fn BenchmarkSummary::status_counts(Self, String) -> Int

@@ -77,6 +77,7 @@ pub fn DeclarationLedger::consistent_for(Self, material_id~ : String, date~ : St
 pub fn DeclarationLedger::count(Self) -> Int
 pub fn DeclarationLedger::coverage_for(Self, material_id~ : String, date~ : String) -> Bool
 pub fn DeclarationLedger::coverage_gaps(Self, material_id~ : String, dates~ : Array[String]) -> Array[String]
+pub fn DeclarationLedger::coverage_ratio(Self, date~ : String) -> Int
 pub fn DeclarationLedger::evidence_ids_for(Self, material_id~ : String, date~ : String) -> Array[String]
 pub fn DeclarationLedger::expired(Self, date~ : String) -> Array[DeclarationRecord]
 pub fn DeclarationLedger::expiring_before(Self, date~ : String) -> Array[DeclarationRecord]
@@ -88,11 +89,15 @@ pub fn DeclarationLedger::export_review_queue(Self, date~ : String) -> Array[Str
 pub fn DeclarationLedger::export_rows(Self, date~ : String) -> Array[String]
 pub fn DeclarationLedger::export_supplier(Self, supplier~ : String, date~ : String) -> Array[String]
 pub fn DeclarationLedger::find(Self, String) -> DeclarationRecord?
+pub fn DeclarationLedger::has_critical_risk(Self, date~ : String) -> Bool
 pub fn DeclarationLedger::has_non_originating(Self, material_id~ : String, date~ : String) -> Bool
 pub fn DeclarationLedger::has_originating(Self, material_id~ : String, date~ : String) -> Bool
+pub fn DeclarationLedger::high_risk_materials(Self, date~ : String, minimum~ : Int) -> Array[(String, Int)]
 pub fn DeclarationLedger::intervals(Self) -> Array[DeclarationInterval]
 pub fn DeclarationLedger::issues_for(Self, material_id~ : String, date~ : String) -> Array[DeclarationIssue]
 pub fn DeclarationLedger::low_confidence(Self, material_id~ : String, date~ : String, minimum~ : Int) -> Array[DeclarationRecord]
+pub fn DeclarationLedger::material_risk(Self, material_id~ : String, date~ : String) -> Int
+pub fn DeclarationLedger::material_risk_profile(Self, material~ : String, date~ : String) -> MaterialRisk
 pub fn DeclarationLedger::materials(Self) -> Array[String]
 pub fn DeclarationLedger::materials_by_region(Self, region~ : String, date~ : String) -> Array[String]
 pub fn DeclarationLedger::missing_evidence(Self, material_id~ : String, date~ : String) -> Array[DeclarationRecord]
@@ -103,9 +108,13 @@ pub fn DeclarationLedger::originating_materials(Self, date~ : String) -> Array[S
 pub fn DeclarationLedger::overlap_pairs(Self, material_id~ : String) -> Array[(String, String)]
 pub fn DeclarationLedger::policy_ready(Self, date~ : String, policy~ : ReviewPolicy) -> Bool
 pub fn DeclarationLedger::policy_score(Self, date~ : String, policy~ : ReviewPolicy) -> Int
+pub fn DeclarationLedger::prioritized_materials(Self, date~ : String) -> Array[String]
+pub fn DeclarationLedger::quality_report(Self, date~ : String) -> Array[String]
 pub fn DeclarationLedger::ready_materials(Self, date~ : String) -> Array[String]
 pub fn DeclarationLedger::ready_suppliers(Self, date~ : String) -> Array[String]
 pub fn DeclarationLedger::records_for_supplier_and_material(Self, supplier~ : String, material_id~ : String) -> Array[DeclarationRecord]
+pub fn DeclarationLedger::region_scores(Self, date~ : String) -> Array[(String, Int)]
+pub fn DeclarationLedger::region_snapshot(Self, region~ : String, date~ : String) -> OriginCounts
 pub fn DeclarationLedger::regions_by_supplier(Self, supplier~ : String, date~ : String) -> Array[String]
 pub fn DeclarationLedger::regions_for(Self, material_id~ : String, date~ : String) -> Array[String]
 pub fn DeclarationLedger::remove(Self, String) -> Bool
@@ -113,13 +122,19 @@ pub fn DeclarationLedger::replace(Self, DeclarationRecord) -> Bool
 pub fn DeclarationLedger::review_decision(Self, material_id~ : String, date~ : String, policy~ : ReviewPolicy) -> ReviewDecision
 pub fn DeclarationLedger::review_queue_by_policy(Self, date~ : String, policy~ : ReviewPolicy) -> Array[String]
 pub fn DeclarationLedger::review_suppliers(Self, date~ : String) -> Array[String]
+pub fn DeclarationLedger::risk_lines(Self, date~ : String) -> Array[String]
+pub fn DeclarationLedger::risk_register(Self, date~ : String) -> Array[MaterialRisk]
+pub fn DeclarationLedger::risk_summary(Self, date~ : String) -> String
 pub fn DeclarationLedger::status_counts(Self, date~ : String) -> OriginCounts
 pub fn DeclarationLedger::summary(Self, date~ : String) -> DeclarationSummary
 pub fn DeclarationLedger::supplier_evidence_rate(Self, supplier~ : String, date~ : String) -> Int
 pub fn DeclarationLedger::supplier_quality(Self, supplier~ : String, date~ : String) -> Int
+pub fn DeclarationLedger::supplier_snapshot(Self, supplier~ : String, date~ : String) -> SupplierSnapshot
+pub fn DeclarationLedger::supplier_snapshots(Self, date~ : String) -> Array[SupplierSnapshot]
 pub fn DeclarationLedger::suppliers(Self) -> Array[String]
 pub fn DeclarationLedger::suppliers_during(Self, material_id~ : String, date~ : String) -> Array[String]
 pub fn DeclarationLedger::timeline_for(Self, material_id~ : String) -> Array[DeclarationInterval]
+pub fn DeclarationLedger::top_suppliers(Self, date~ : String, limit~ : Int) -> Array[SupplierSnapshot]
 pub fn DeclarationLedger::unknown_materials(Self, date~ : String) -> Array[String]
 
 pub(all) struct DeclarationRecord {
@@ -159,6 +174,18 @@ pub(all) enum IssueSeverity {
   Error
 } derive(Eq, @debug.Debug)
 
+pub(all) struct MaterialRisk {
+  material : String
+  active_records : Int
+  issue_count : Int
+  evidence_rate : Int
+  confidence : Int
+  score : Int
+} derive(Eq, @debug.Debug)
+pub fn MaterialRisk::band(Self) -> String
+pub fn MaterialRisk::is_actionable(Self) -> Bool
+pub fn MaterialRisk::label(Self) -> String
+
 pub(all) struct OriginCounts {
   mut originating : Int
   mut non_originating : Int
@@ -187,6 +214,18 @@ pub(all) struct ReviewPolicy {
 } derive(Eq, @debug.Debug)
 pub fn ReviewPolicy::allows_region(Self, String) -> Bool
 pub fn ReviewPolicy::new(minimum_confidence~ : Int, require_evidence~ : Bool, reject_conflict~ : Bool, allowed_regions~ : Array[String]) -> Self
+
+pub(all) struct SupplierSnapshot {
+  supplier : String
+  active_materials : Int
+  originating_materials : Int
+  unknown_materials : Int
+  evidence_rate : Int
+  confidence : Int
+  review_required : Bool
+} derive(Eq, @debug.Debug)
+pub fn SupplierSnapshot::quality_label(Self) -> String
+pub fn SupplierSnapshot::score(Self) -> Int
 
 // Type aliases
 

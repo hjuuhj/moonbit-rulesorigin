@@ -16,6 +16,18 @@ pub(all) suberror ScenarioError {
 } derive(Eq, @debug.Debug)
 
 // Types and methods
+pub(all) struct CandidateRanking {
+  candidate_id : String
+  qualified : Bool
+  rank : Int
+  score : Int
+  risk : Int
+  cost : Int
+  rvc : Int
+} derive(Eq, @debug.Debug)
+pub fn CandidateRanking::is_preferred(Self) -> Bool
+pub fn CandidateRanking::label(Self) -> String
+
 pub(all) struct PlanSummary {
   total_candidates : Int
   qualified_candidates : Int
@@ -28,6 +40,13 @@ pub fn PlanSummary::from_analysis(SensitivityAnalysis) -> Self
 pub fn PlanSummary::is_promising(Self) -> Bool
 pub fn PlanSummary::recommendation(Self) -> String
 pub fn PlanSummary::render(Self) -> String
+
+pub(all) struct PortfolioBand {
+  label : String
+  count : Int
+  minimum : Int
+  maximum : Int
+} derive(Eq, @debug.Debug)
 
 pub(all) struct PortfolioConstraint {
   id : String
@@ -89,24 +108,41 @@ pub(all) struct ScenarioPortfolio {
 } derive(Eq, @debug.Debug)
 pub fn ScenarioPortfolio::add(Self, ScenarioResult) -> Unit
 pub fn ScenarioPortfolio::all(Self) -> Array[ScenarioResult]
+pub fn ScenarioPortfolio::analysis_lines(Self) -> Array[String]
+pub fn ScenarioPortfolio::average_cost_delta(Self) -> Int
+pub fn ScenarioPortfolio::average_rvc(Self) -> Int
 pub fn ScenarioPortfolio::best_rvc(Self) -> ScenarioResult
 pub fn ScenarioPortfolio::best_saving(Self) -> ScenarioResult
 pub fn ScenarioPortfolio::constrained(Self, PortfolioConstraint) -> Array[ScenarioResult]
 pub fn ScenarioPortfolio::constraint_messages(Self, PortfolioConstraint) -> Array[String]
+pub fn ScenarioPortfolio::cost_bands(Self) -> Array[PortfolioBand]
+pub fn ScenarioPortfolio::cost_floor(Self, Int) -> Array[CandidateRanking]
 pub fn ScenarioPortfolio::dominated(Self) -> Array[ScenarioResult]
 pub fn ScenarioPortfolio::find(Self, String) -> ScenarioResult?
 pub fn ScenarioPortfolio::frontier_ids(Self) -> Array[String]
 pub fn ScenarioPortfolio::frontier_render(Self) -> String
 pub fn ScenarioPortfolio::frontier_score(Self) -> Int
 pub fn ScenarioPortfolio::has_label(Self, String) -> Bool
+pub fn ScenarioPortfolio::has_safe_choice(Self) -> Bool
 pub fn ScenarioPortfolio::id(Self) -> String
 pub fn ScenarioPortfolio::is_dominated(Self, substitution_id~ : String) -> Bool
 pub fn ScenarioPortfolio::lowest_risk(Self) -> ScenarioResult
 pub fn ScenarioPortfolio::new(id~ : String, labels? : Array[String]) -> Self
 pub fn ScenarioPortfolio::non_dominated_savings(Self) -> Array[ScenarioResult]
 pub fn ScenarioPortfolio::pareto_frontier(Self) -> Array[ScenarioResult]
+pub fn ScenarioPortfolio::preferred(Self) -> CandidateRanking?
 pub fn ScenarioPortfolio::qualified(Self) -> Array[ScenarioResult]
+pub fn ScenarioPortfolio::qualified_frontier(Self) -> Array[ScenarioResult]
+pub fn ScenarioPortfolio::qualified_ranking(Self) -> Array[CandidateRanking]
+pub fn ScenarioPortfolio::rank_lines(Self) -> Array[String]
+pub fn ScenarioPortfolio::rank_of(Self, String) -> Int
+pub fn ScenarioPortfolio::ranking(Self) -> Array[CandidateRanking]
+pub fn ScenarioPortfolio::ranking_summary(Self) -> String
+pub fn ScenarioPortfolio::risk_bands(Self) -> Array[PortfolioBand]
+pub fn ScenarioPortfolio::risk_ceiling(Self, Int) -> Array[CandidateRanking]
+pub fn ScenarioPortfolio::score_of(Self, String) -> Int
 pub fn ScenarioPortfolio::size(Self) -> Int
+pub fn ScenarioPortfolio::status_matrix(Self) -> Array[(String, Int)]
 pub fn ScenarioPortfolio::summary(Self) -> PortfolioSummary
 pub fn ScenarioPortfolio::unqualified(Self) -> Array[ScenarioResult]
 pub fn ScenarioPortfolio::with_label(Self, String) -> Self

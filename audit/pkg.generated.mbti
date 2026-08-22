@@ -11,6 +11,21 @@ import {
 // Errors
 
 // Types and methods
+pub(all) struct AuditDelta {
+  before_run : String
+  after_run : String
+  entry_delta : Int
+  passed_delta : Int
+  failed_delta : Int
+  missing_delta : Int
+  evidence_delta : Int
+  action_delta : Int
+  fingerprint_changed : Bool
+} derive(Eq, @debug.Debug)
+pub fn AuditDelta::blocking_delta(Self) -> Int
+pub fn AuditDelta::is_improved(Self) -> Bool
+pub fn AuditDelta::message(Self) -> String
+
 pub(all) struct AuditEntry {
   sequence : Int
   run_id : String
@@ -36,10 +51,16 @@ pub(all) struct AuditReport {
   generated_by : String
 } derive(Eq, @debug.Debug)
 pub fn AuditReport::action_count(Self) -> Int
+pub fn AuditReport::action_lines(Self) -> Array[String]
+pub fn AuditReport::all_rules_passed(Self) -> Bool
 pub fn AuditReport::blocking_entries(Self) -> Array[AuditEntry]
+pub fn AuditReport::blocking_rate(Self) -> Int
 pub fn AuditReport::by_rule(Self, String) -> Array[AuditEntry]
 pub fn AuditReport::by_status(Self, String) -> Array[AuditEntry]
 pub fn AuditReport::by_subject(Self, String) -> Array[AuditEntry]
+pub fn AuditReport::checkpoint(Self) -> String
+pub fn AuditReport::delta_from(Self, Self) -> AuditDelta
+pub fn AuditReport::duplicate_sequences(Self) -> Array[Int]
 pub fn AuditReport::entries(Self) -> Array[AuditEntry]
 pub fn AuditReport::entry_count(Self) -> Int
 pub fn AuditReport::evidence_coverage(Self) -> Int
@@ -50,14 +71,17 @@ pub fn AuditReport::for_rules(Self, Array[String]) -> Self
 pub fn AuditReport::for_subjects(Self, Array[String]) -> Self
 pub fn AuditReport::from_trail(AuditTrail) -> Self
 pub fn AuditReport::generated_by(Self) -> String
+pub fn AuditReport::has_rule(Self, String) -> Bool
 pub fn AuditReport::has_unverified_evidence(Self) -> Bool
 pub fn AuditReport::is_blocking(Self) -> Bool
+pub fn AuditReport::is_replay_equivalent(Self, Self) -> Bool
 pub fn AuditReport::merge(Self, Self) -> Self
 pub fn AuditReport::missing(Self) -> Array[String]
 pub fn AuditReport::missing_actions(Self) -> Array[String]
 pub fn AuditReport::missing_rule_ids(Self) -> Array[String]
 pub fn AuditReport::new(run_id~ : String, decision_status~ : String, entries~ : Array[AuditEntry], missing~ : Array[String], generated_by? : String) -> Self
 pub fn AuditReport::passed_rule_ids(Self) -> Array[String]
+pub fn AuditReport::projection(Self) -> Array[String]
 pub fn AuditReport::quality_score(Self) -> Int
 pub fn AuditReport::render_actions(Self) -> String
 pub fn AuditReport::render_actions_markdown(Self) -> String
@@ -66,17 +90,42 @@ pub fn AuditReport::render_json_lines(Self) -> Array[String]
 pub fn AuditReport::render_markdown(Self) -> String
 pub fn AuditReport::render_subject(Self, String) -> String
 pub fn AuditReport::render_text(Self) -> String
+pub fn AuditReport::review_lines(Self) -> Array[String]
+pub fn AuditReport::review_priority(Self) -> Array[String]
 pub fn AuditReport::rule_ids(Self) -> Array[String]
 pub fn AuditReport::run_id(Self) -> String
+pub fn AuditReport::sequence_is_contiguous(Self) -> Bool
 pub fn AuditReport::sequence_sum(Self) -> Int
+pub fn AuditReport::snapshot(Self) -> AuditSnapshot
 pub fn AuditReport::status_count(Self, String) -> Int
+pub fn AuditReport::status_histogram(Self) -> Array[(String, Int)]
 pub fn AuditReport::status_label(Self) -> String
+pub fn AuditReport::status_lines(Self) -> Array[String]
+pub fn AuditReport::subject_evidence_counts(Self) -> Array[(String, Int)]
+pub fn AuditReport::subject_lines(Self) -> Array[String]
+pub fn AuditReport::subject_status(Self, String) -> String
 pub fn AuditReport::subjects(Self) -> Array[String]
 pub fn AuditReport::summary_line(Self) -> String
 pub fn AuditReport::unverified_entries(Self) -> Array[AuditEntry]
 pub fn AuditReport::verified_entries(Self) -> Array[AuditEntry]
 pub fn AuditReport::verified_evidence_count(Self) -> Int
 pub fn AuditReport::with_tag(Self, String) -> Array[AuditEntry]
+
+pub(all) struct AuditSnapshot {
+  run_id : String
+  decision_status : String
+  entry_count : Int
+  passed_count : Int
+  failed_count : Int
+  missing_count : Int
+  evidence_count : Int
+  action_count : Int
+  fingerprint : String
+} derive(Eq, @debug.Debug)
+pub fn AuditSnapshot::blocking_count(Self) -> Int
+pub fn AuditSnapshot::coverage(Self) -> Int
+pub fn AuditSnapshot::is_qualified(Self) -> Bool
+pub fn AuditSnapshot::label(Self) -> String
 
 pub(all) struct AuditTrail {
   run_id : String
