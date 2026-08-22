@@ -1,0 +1,28 @@
+///|
+test "benchmark fixtures are deterministic and cover acceptance statuses" {
+  let small = @benchmarks.BenchmarkFixture::small()
+  let deep = @benchmarks.BenchmarkFixture::deep_bom()
+  let boundary = @benchmarks.BenchmarkFixture::boundary_rvc()
+  inspect(small.cases().length(), content="3")
+  inspect(deep.node_count(), content="8")
+  inspect(boundary.status_counts("qualified"), content="1")
+  let summary = @benchmarks.BenchmarkRunner::run(small)
+  inspect(summary.case_count, content="3")
+  inspect(summary.failed_cases, content="0")
+  inspect(summary.operation_count, content="20")
+  inspect(summary.throughput(), content="6")
+}
+
+///|
+test "benchmark runner reports expected failure cases without timing claims" {
+  let fixture = @benchmarks.BenchmarkFixture::boundary_rvc()
+  let summary = @benchmarks.BenchmarkRunner::run(fixture)
+  inspect(summary.case_count, content="2")
+  inspect(summary.failed_cases, content="1")
+  inspect(summary.status_counts("qualified"), content="1")
+  inspect(summary.status_counts("not_qualified"), content="1")
+  inspect(
+    summary.render().contains("wall_clock=caller-supplied"),
+    content="true",
+  )
+}

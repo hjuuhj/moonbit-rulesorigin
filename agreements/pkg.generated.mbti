@@ -1,0 +1,106 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hjuuhj/moonbit-rulesorigin/agreements"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+pub(all) suberror CatalogError {
+  DuplicateVersion(String)
+  DuplicateRule(String)
+  MissingVersion(String)
+  InvalidDate(String)
+  InvalidRule(String)
+  EmptyAgreement(String)
+} derive(Eq, @debug.Debug)
+
+// Types and methods
+pub(all) struct AgreementCatalog {
+  mut entries : Array[RuleSet]
+}
+pub fn AgreementCatalog::agreement_ids(Self) -> Array[String]
+pub fn AgreementCatalog::all(Self) -> Array[RuleSet]
+pub fn AgreementCatalog::compare(Self, agreement_id~ : String, left_version~ : String, right_version~ : String) -> RuleSetDiff
+pub fn AgreementCatalog::count(Self) -> Int
+pub fn AgreementCatalog::effective(Self, agreement_id~ : String, date~ : String) -> RuleSet
+pub fn AgreementCatalog::find(Self, agreement_id~ : String, version~ : String) -> RuleSet?
+pub fn AgreementCatalog::has_gap(Self, agreement_id~ : String, date~ : String) -> Bool
+pub fn AgreementCatalog::latest(Self, agreement_id~ : String) -> RuleSet
+pub fn AgreementCatalog::new() -> Self
+pub fn AgreementCatalog::register(Self, RuleSet) -> Unit raise CatalogError
+pub fn AgreementCatalog::rules_for(Self, agreement_id~ : String, version~ : String, kind~ : String) -> Array[RuleDescriptor]
+pub fn AgreementCatalog::summary(Self) -> CatalogSummary
+pub fn AgreementCatalog::versions(Self, agreement_id~ : String) -> Array[String]
+pub fn AgreementCatalog::versions_after(Self, agreement_id~ : String, date~ : String) -> Array[String]
+pub fn AgreementCatalog::versions_before_or_on(Self, agreement_id~ : String, date~ : String) -> Array[String]
+
+pub(all) struct CatalogSummary {
+  agreements : Int
+  versions : Int
+  rules : Int
+  members : Int
+  effective_dates : Int
+} derive(Eq, @debug.Debug)
+pub fn CatalogSummary::is_empty(Self) -> Bool
+pub fn CatalogSummary::message(Self) -> String
+pub fn CatalogSummary::rule_density(Self) -> Int
+
+pub(all) struct RuleDescriptor {
+  id : String
+  kind : String
+  threshold_basis_points : Int
+  formula : String
+  required_kinds : Array[String]
+  required_region : String
+  forbidden_kinds : Array[String]
+  exceptions : Array[String]
+} derive(Eq, @debug.Debug)
+pub fn RuleDescriptor::new(id~ : String, kind~ : String, threshold_basis_points? : Int, formula? : String, required_kinds? : Array[String], required_region? : String, forbidden_kinds? : Array[String], exceptions? : Array[String]) -> Self raise CatalogError
+pub fn RuleDescriptor::same_as(Self, Self) -> Bool
+
+pub(all) struct RuleSet {
+  agreement_id : String
+  version : String
+  effective_date : String
+  members : Array[String]
+  mut rules : Array[RuleDescriptor]
+  note : String
+} derive(Eq, @debug.Debug)
+pub fn RuleSet::add_rule(Self, RuleDescriptor) -> Unit raise CatalogError
+pub fn RuleSet::contains_member(Self, String) -> Bool
+pub fn RuleSet::empty() -> Self
+pub fn RuleSet::exception_count(Self) -> Int
+pub fn RuleSet::has_region_requirement(Self, String) -> Bool
+pub fn RuleSet::has_rule(Self, String) -> Bool
+pub fn RuleSet::kind_counts(Self) -> Array[(String, Int)]
+pub fn RuleSet::member_count(Self) -> Int
+pub fn RuleSet::new(agreement_id~ : String, version~ : String, effective_date~ : String, members~ : Array[String], note? : String) -> Self
+pub fn RuleSet::rule(Self, String) -> RuleDescriptor?
+pub fn RuleSet::rule_count(Self) -> Int
+pub fn RuleSet::rule_ids(Self) -> Array[String]
+pub fn RuleSet::rules_of_kind(Self, kind~ : String) -> Array[RuleDescriptor]
+pub fn RuleSet::rules_with_threshold(Self, minimum~ : Int) -> Array[RuleDescriptor]
+
+pub(all) struct RuleSetDiff {
+  agreement_id : String
+  left_version : String
+  right_version : String
+  added : Array[String]
+  removed : Array[String]
+  changed : Array[String]
+  member_changes_list : Array[String]
+} derive(Eq, @debug.Debug)
+pub fn RuleSetDiff::added_ids(Self) -> Array[String]
+pub fn RuleSetDiff::change_count(Self) -> Int
+pub fn RuleSetDiff::changed_ids(Self) -> Array[String]
+pub fn RuleSetDiff::is_empty(Self) -> Bool
+pub fn RuleSetDiff::member_changes(Self) -> Array[String]
+pub fn RuleSetDiff::message(Self) -> String
+pub fn RuleSetDiff::removed_ids(Self) -> Array[String]
+
+// Type aliases
+
+// Traits

@@ -2,7 +2,7 @@
 
 MoonBit 原产地与供应链累积判定引擎。它把商品、材料、供应商声明、加工步骤、产品编码和证据链组织成可复盘的 BOM 判定输入，并输出 `Qualified`、`NotQualified` 或 `InsufficientInformation` 三态结果。
 
-本项目面向 2026 年 8 月 MoonBit 黑客松的第一阶段交付：结构化数据输入、类型安全的规则库、JSON/JSONL CLI 和可审计的证据引用。第一阶段不做 OCR、联网取数或数据库接入，保证核心判定可测试、可嵌入、可复盘。
+项目提供离线、确定性的类型化库和 JSON/JSONL CLI，适合贸易合规、采购协同和供应链分析应用。核心判定不依赖网络、OCR、数据库或商业平台，调用方可以在批处理、服务端和 WASM 环境中复用。
 
 ## What it covers
 
@@ -15,8 +15,13 @@ MoonBit 原产地与供应链累积判定引擎。它把商品、材料、供应
 - 规则版本基础字段：协定编号、版本、生效日期、成员区域。
 - 证据链：每个材料返回状态、主体和说明，缺失事实单独列出。
 - 结构化 JSON 输入与 JSONL 批处理输出。
+- 声明生命周期：有效期、证据覆盖、置信度和供应商冲突诊断。
+- 协定目录：规则版本、生效日期、成员区域和版本差异比较。
+- 采购分析：候选材料替代、区域约束、RVC 重新计算和敏感性排序。
+- 审计报告：规则级条目、证据引用、缺失动作和稳定文本报告。
+- 固定 benchmark：多层 BOM、RVC 临界值、声明冲突和采购候选数据集。
 
-CLI 参数、退出码和 shell 适配说明见 [`docs/api/cli-contract.md`](docs/api/cli-contract.md)。当前跨目标测试矩阵为 21/21。
+CLI 参数、退出码和 shell 适配说明见 [`docs/api/cli-contract.md`](docs/api/cli-contract.md)。固定数据集和操作计数说明见 [`docs/benchmarks/acceptance-fixtures.md`](docs/benchmarks/acceptance-fixtures.md)。
 
 ## Quick start
 
@@ -54,23 +59,27 @@ moon run cmd/rulesorigin -- --demo
 | `codec` | JSON DTO、领域转换和稳定 JSON 输出 |
 | `cli` | `--json` / `--jsonl` 命令逻辑 |
 | `cmd/rulesorigin` | 可执行入口 |
+| `assurance` | 供应商声明有效期、证据覆盖和冲突诊断 |
+| `agreements` | 协定规则目录、版本选择和差异报告 |
+| `planning` | 采购替代场景、约束校验和敏感性分析 |
+| `audit` | 判定审计轨迹、缺失动作和文本报告 |
+| `benchmarks` | 固定业务 fixture、预期结果和操作计数 |
 
 ## Scope and extension points
 
-首版只接受结构化数据；后续可在 codec 外增加 OCR 适配器、原产地证书生成、供应商协同、规则差异比较和采购替代分析。核心库不依赖网络、文件系统或数据库，调用方可以在服务端、批处理或 WASM 环境中复用它。
+项目只接受结构化数据；调用方可以在 codec 外增加 OCR 适配器、原产地证书生成或外部法规同步，但这些适配器应自行保留来源、版本和人工复核边界。核心库不依赖网络、文件系统或数据库。
 
 ## Ecosystem overlap check
 
 提交前在 MoonCakes 以 `origin`、`customs`、`tariff`、`supply chain`、`BOM`、`provenance`、`rules of origin` 等关键词检索，没有发现成熟的 MoonBit 原产地判定引擎。`moonflowgraph`、`graph-algebra` 和 `license_checker` 是相邻但不同的图、算法或许可证工具，本项目没有复制或依赖它们；差异记录在 [`findings.md`](findings.md)。
 
-## Competition proposal and provenance
+## Design and provenance
 
-- 黑客松一页提案：[`docs/competition/proposal.md`](docs/competition/proposal.md)
 - 领域边界：[`docs/domain/rules-of-origin.md`](docs/domain/rules-of-origin.md)
 - 来源与原创性说明：[`docs/source-attribution.md`](docs/source-attribution.md)
-- 自查清单：[`docs/competition/osc2026-self-audit.md`](docs/competition/osc2026-self-audit.md)
+- 仓库质量自查：[`docs/competition/osc2026-self-audit.md`](docs/competition/osc2026-self-audit.md)
 
-本项目是原创 MoonBit 实现，不是第三方项目移植。所有有效提交使用仓库创建者 `hjuuhj` 的 Git 身份完成。
+项目是独立的 MoonBit 实现，规则语义、测试 fixture 和报告模型均在本仓库中维护。
 
 ## License
 

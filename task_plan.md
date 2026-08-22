@@ -13,6 +13,7 @@ Create and deliver `moonbit-rulesorigin`, a mature, extensible MoonBit rules-of-
 - Phase 5: completed - local verification and CLI checks
 - Phase 6: completed - GitHub/GitLink repository creation and pushes
 - Phase 7: completed - OSC2026-style self-audit and final corrections
+- Phase 8: in_progress - local-only acceptance expansion and re-audit
 
 ## Constraints
 
@@ -22,6 +23,12 @@ Create and deliver `moonbit-rulesorigin`, a mature, extensible MoonBit rules-of-
 - Make at least 10 valid commits in each remote repository history without empty or misleading commits.
 - Run the latest available MoonBit toolchain checks, including the current equivalents of `moon fmt --deny-warn` and `moon info --deny-warn`, plus the requested CLI workflow check.
 - Do not store or echo GitLink credentials in tracked files, commits, logs, or final responses.
+- Do not modify, stage, or count `docs/competition/申报书.md`; it is user-provided proposal material.
+- No GitHub/GitLink push or Mooncakes publication in this continuation; local verification only.
+
+## Phase 8 scope gate
+
+The current tracked production source is 1,491 non-blank MoonBit lines, so the previous build-artifact-inclusive count is rejected. The user approved the expansion design on 2026-08-22. The detailed execution checklist is `docs/superpowers/plans/2026-08-22-rulesorigin-acceptance-expansion.md`; it covers declaration lifecycle/conflict diagnostics, agreement/version comparison, procurement sensitivity analysis, audit reports, reproducible benchmark fixtures, and CI/self-audit hardening. The measured target is more than 8,000 tracked non-blank production `.mbt` lines, reported with the exact counting rule.
 
 ## Errors Encountered
 

@@ -49,6 +49,19 @@ Searches were performed against `mooncakes.io` for `origin customs tariff supply
 - The requested MoonBit community template `check.yml` uses the same three-OS matrix, `actions/checkout@v4` with `persist-credentials: false`, current MoonBit installers, `moon version --all`, `moon update`, `moon check --target all`, `moon test --target all`, and a lint stage that runs `moon fmt` and `moon info` followed by `git diff --exit-code`. Source: [moonbit-community workflow template](https://github.com/moonbit-community/.github/blob/main/workflow-templates/check.yml).
 - Our CI will adapt these patterns to the current toolchain and explicitly include the requested `moon fmt --deny-warn` and `moon info --deny-warn` checks where supported, while keeping a format-diff guard.
 
+### Current local audit (2026-08-22)
+
+- The current working tree is `main`, tracking `origin/main`; configured remotes are GitHub and GitLink. No push or publication will be performed in this local-only continuation.
+- The only untracked file is `docs/competition/申报书.md`. It is the user's proposal and is read-only for this task; it will not be modified, staged, or counted as implementation source.
+- Installed local toolchain: `moon 0.1.20260814` / `moonc 0.10.8+8606a5800`, dated 2026-08-14. Exact support for `--deny-warn` must be verified by command rather than assumed.
+- Correct tracked-source measurement, excluding tests and generated/build artifacts, is currently 17 production `.mbt` files, 1,580 physical lines / 1,491 non-blank lines. The earlier broader count included `_build` artifacts and is not valid evidence for project source scale.
+- The public `osc2026-guide` repository currently exposes its self-check guidance through its README and `references/supplemental-knowledge.md`; the repository page also advertises a `SKILL.md` path but the linked file returned 404 in this session. The usable guidance was applied from the accessible public reference, without claiming the unavailable local skill was loaded.
+- Firecrawl CLI is not installed in this environment. Public GitHub workflow/template pages were checked using the available web reader instead.
+
+### New scope gap
+
+- The proposal identifies follow-up directions including declaration validity/conflicts, agreement versioning and comparison, certificate/report export, supplier collaboration, and procurement substitution/sensitivity analysis. The current implementation only covers the first thin slice of these areas, so a meaningful source-scale expansion must add reusable domain behavior and tests in those directions rather than filler code.
+
 ### Publication and identity constraints
 
 - User requires GitHub authorization through the already-approved `gh auth login`, not historical cached credentials.

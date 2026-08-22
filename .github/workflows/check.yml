@@ -42,6 +42,10 @@ jobs:
       - name: Sync dependencies
         run: moon update
 
+      - name: Verify tracked source scale
+        shell: pwsh
+        run: ./scripts/count_moonbit_source.ps1
+
       - name: Format and generated interface gate
         shell: pwsh
         run: |

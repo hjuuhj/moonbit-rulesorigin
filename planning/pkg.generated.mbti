@@ -1,0 +1,130 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hjuuhj/moonbit-rulesorigin/planning"
+
+import {
+  "hjuuhj/moonbit-rulesorigin/core",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+pub(all) suberror ScenarioError {
+  EmptyProduct(String)
+  EmptyCandidate(String)
+  NegativeTotal(String)
+} derive(Eq, @debug.Debug)
+
+// Types and methods
+pub(all) struct PlanSummary {
+  total_candidates : Int
+  qualified_candidates : Int
+  saving_candidates : Int
+  average_risk : Int
+  best_candidate : String
+  messages : Array[String]
+} derive(Eq, @debug.Debug)
+pub fn PlanSummary::from_analysis(SensitivityAnalysis) -> Self
+pub fn PlanSummary::is_promising(Self) -> Bool
+pub fn PlanSummary::recommendation(Self) -> String
+pub fn PlanSummary::render(Self) -> String
+
+pub(all) struct Scenario {
+  product_id : String
+  product_value_units : Int
+  originating_units : Int
+  total_units : Int
+  threshold_basis_points : Int
+  target_region : String
+  allowed_regions : Array[String]
+  mut labels : Array[String]
+} derive(Eq, @debug.Debug)
+pub fn Scenario::apply(Self, Substitution) -> ScenarioResult raise ScenarioError
+pub fn Scenario::apply_many(Self, Array[Substitution]) -> Array[ScenarioResult]
+pub fn Scenario::base_rvc(Self) -> Int
+pub fn Scenario::has_label(Self, String) -> Bool
+pub fn Scenario::is_region_allowed(Self, String) -> Bool
+pub fn Scenario::new(product_id~ : String, product_value_units~ : Int, originating_units~ : Int, total_units~ : Int, threshold_basis_points~ : Int, target_region~ : String, allowed_regions? : Array[String]) -> Self
+pub fn Scenario::threshold_met(Self) -> Bool
+pub fn Scenario::with_label(Self, String) -> Self
+
+pub(all) struct ScenarioConstraint {
+  id : String
+  description : String
+  kind : String
+  limit : Int
+} derive(Eq, @debug.Debug)
+pub fn ScenarioConstraint::check(Self, ScenarioResult) -> Bool
+pub fn ScenarioConstraint::new(id~ : String, description~ : String, kind~ : String, limit~ : Int) -> Self
+pub fn ScenarioConstraint::violation_message(Self) -> String
+
+pub(all) enum ScenarioRank {
+  QualifiedSaving
+  QualifiedNeutral
+  QualifiedIncrease
+  Unqualified
+  Insufficient
+} derive(Eq, @debug.Debug)
+
+pub(all) struct ScenarioResult {
+  scenario_id : String
+  substitution_id : String
+  qualified : Bool
+  rvc_basis_points : Int
+  total_units : Int
+  originating_units : Int
+  value_delta_units : Int
+  violations : Array[String]
+  warnings : Array[String]
+} derive(Eq, @debug.Debug)
+pub fn ScenarioResult::cost_score(Self) -> Int
+pub fn ScenarioResult::empty() -> Self
+pub fn ScenarioResult::explanation(Self) -> String
+pub fn ScenarioResult::has_violation(Self) -> Bool
+pub fn ScenarioResult::has_warning(Self) -> Bool
+pub fn ScenarioResult::is_cost_saving(Self) -> Bool
+pub fn ScenarioResult::rank(Self) -> ScenarioRank
+pub fn ScenarioResult::ranking_label(Self) -> String
+pub fn ScenarioResult::risk_score(Self) -> Int
+pub fn ScenarioResult::status(Self) -> String
+pub fn ScenarioResult::with_constraints(Self, Array[ScenarioConstraint]) -> Array[String]
+
+pub(all) struct SensitivityAnalysis {
+  base_product_id : String
+  threshold_basis_points : Int
+  mut reports : Array[ScenarioResult]
+  policy : String
+} derive(Eq, @debug.Debug)
+pub fn SensitivityAnalysis::best(Self) -> ScenarioResult
+pub fn SensitivityAnalysis::bottom(Self, limit~ : Int) -> Array[ScenarioResult]
+pub fn SensitivityAnalysis::new(base_product_id~ : String, threshold_basis_points~ : Int, policy? : String) -> Self
+pub fn SensitivityAnalysis::qualified_count(Self) -> Int
+pub fn SensitivityAnalysis::ranked_ids(Self) -> Array[String]
+pub fn SensitivityAnalysis::results(Self) -> Array[ScenarioResult]
+pub fn SensitivityAnalysis::results_with_status(Self, status~ : String) -> Array[ScenarioResult]
+pub fn SensitivityAnalysis::risk_average(Self) -> Int
+pub fn SensitivityAnalysis::run(base~ : Scenario, substitutions~ : Array[Substitution]) -> Self
+pub fn SensitivityAnalysis::saving_count(Self) -> Int
+pub fn SensitivityAnalysis::threshold_failures(Self) -> Array[String]
+pub fn SensitivityAnalysis::top(Self, limit~ : Int) -> Array[ScenarioResult]
+pub fn SensitivityAnalysis::unqualified_count(Self) -> Int
+
+pub(all) struct Substitution {
+  id : String
+  material_id : String
+  delta_value_units : Int
+  origin : @core.OriginStatus
+  region : String
+  supplier : String
+  lead_time_days : Int
+  note : String
+} derive(Eq, @debug.Debug)
+pub fn Substitution::cost_direction(Self) -> String
+pub fn Substitution::is_originating(Self) -> Bool
+pub fn Substitution::is_unknown(Self) -> Bool
+pub fn Substitution::new(id~ : String, material_id~ : String, delta_value_units~ : Int, origin~ : @core.OriginStatus, region~ : String, supplier~ : String, lead_time_days? : Int, note? : String) -> Self
+pub fn Substitution::risk_label(Self) -> String
+
+// Type aliases
+
+// Traits

@@ -34,3 +34,17 @@
 - Created and verified the public GitHub repository under the authorized `hjuuhj` account.
 - Created the public GitLink repository under the authorized `hjuuhj` account; the platform-created seed commit was replaced with the complete local history through verified SSH push.
 - Verified both hosted repositories contain the same owner-authored history; GitHub uses `main` and GitLink uses its platform default `master` branch.
+
+## 2026-08-22 local continuation
+
+- Restored the existing plan after an interrupted turn. Preserved the untracked proposal as read-only.
+- Recomputed tracked production scale without `_build`, generated artifacts, or tests: 1,580 physical lines / 1,491 non-blank lines across 17 `.mbt` files.
+- Confirmed local MoonBit toolchain is `0.1.20260814`; current CI already has a three-OS matrix but still needs local command verification and any targeted hardening.
+- Reviewed the accessible public `osc2026-guide` references and community workflow template. Firecrawl was unavailable, so no Firecrawl result is claimed.
+- Design gate pending for the next implementation phase: expand declaration lifecycle/conflict diagnostics, agreement/version comparison, certificate/audit output, and procurement sensitivity analysis with real tests and benchmark fixtures; target a measured tracked production scale above 8,000 lines, with no proposal edits and no push/publish.
+- `assurance` TDD cycle completed: 2/2 tests pass for declaration validity, evidence coverage, conflicts, duplicate IDs, and invalid periods.
+- `agreements` TDD cycle completed: 2/2 tests pass for effective versions, duplicate versions, rule changes, added rules, and member-region diffs.
+- `planning` TDD cycle completed: 2/2 tests pass for qualifying substitutions, RVC recomputation, region constraints, negative totals, and deterministic ranking.
+- `audit` TDD cycle completed: 2/2 tests pass for decision-to-audit conversion, evidence retention, missing actions, status counts, and stable rendering.
+- `benchmarks` TDD cycle completed: 2/2 tests pass for fixed fixtures, operation-count checks, expected status counts, and caller-supplied timing labeling.
+- Workspace-only source estimate after expansion is 20,263 physical / 18,885 non-blank production lines before tracked-file commit; the final acceptance count must come from `scripts/count_moonbit_source.ps1` after these files are tracked.

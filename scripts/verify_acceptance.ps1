@@ -4,6 +4,8 @@ if (-not (Test-Path "examples/basic.json")) {
   throw "examples/basic.json is missing"
 }
 
+& "$PSScriptRoot/count_moonbit_source.ps1"
+
 $output = moon run cmd/rulesorigin -- --demo
 if ($LASTEXITCODE -ne 0) {
   throw "CLI exited with $LASTEXITCODE"

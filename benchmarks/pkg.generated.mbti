@@ -1,0 +1,100 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hjuuhj/moonbit-rulesorigin/benchmarks"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct BenchmarkCase {
+  id : String
+  description : String
+  node_count : Int
+  rule_count : Int
+  expected_status_value : String
+  expected_operations : Int
+  values : Array[Int]
+} derive(Eq, @debug.Debug)
+pub fn BenchmarkCase::expected_status(Self) -> String
+pub fn BenchmarkCase::is_valid(Self) -> Bool
+pub fn BenchmarkCase::new(id~ : String, description~ : String, node_count~ : Int, rule_count~ : Int, expected_status~ : String, expected_operations~ : Int, values~ : Array[Int]) -> Self
+pub fn BenchmarkCase::value_sum(Self) -> Int
+pub fn BenchmarkCase::work_units(Self) -> Int
+
+pub(all) struct BenchmarkCaseResult {
+  case_id : String
+  expected_status : String
+  observed_status : String
+  operation_count : Int
+  passed : Bool
+  notes : Array[String]
+} derive(Eq, @debug.Debug)
+pub fn BenchmarkCaseResult::is_regression(Self) -> Bool
+pub fn BenchmarkCaseResult::new(case_id~ : String, expected_status~ : String, observed_status~ : String, operation_count~ : Int, notes~ : Array[String]) -> Self
+pub fn BenchmarkCaseResult::render(Self) -> String
+
+pub(all) struct BenchmarkFixture {
+  name : String
+  version : String
+  cases_list : Array[BenchmarkCase]
+  metadata : Array[(String, String)]
+} derive(Eq, @debug.Debug)
+pub fn BenchmarkFixture::boundary_rvc() -> Self
+pub fn BenchmarkFixture::case(Self, String) -> BenchmarkCase?
+pub fn BenchmarkFixture::cases(Self) -> Array[BenchmarkCase]
+pub fn BenchmarkFixture::conflict_declarations() -> Self
+pub fn BenchmarkFixture::deep_bom() -> Self
+pub fn BenchmarkFixture::expected_operations(Self) -> Int
+pub fn BenchmarkFixture::has_case(Self, String) -> Bool
+pub fn BenchmarkFixture::ids(Self) -> Array[String]
+pub fn BenchmarkFixture::metadata(Self) -> Array[(String, String)]
+pub fn BenchmarkFixture::name(Self) -> String
+pub fn BenchmarkFixture::new(name~ : String, version~ : String, cases~ : Array[BenchmarkCase], metadata? : Array[(String, String)]) -> Self
+pub fn BenchmarkFixture::node_count(Self) -> Int
+pub fn BenchmarkFixture::procurement_options() -> Self
+pub fn BenchmarkFixture::rule_count(Self) -> Int
+pub fn BenchmarkFixture::small() -> Self
+pub fn BenchmarkFixture::status_counts(Self, String) -> Int
+pub fn BenchmarkFixture::total_value(Self) -> Int
+pub fn BenchmarkFixture::valid(Self) -> Bool
+pub fn BenchmarkFixture::version(Self) -> String
+pub fn BenchmarkFixture::with_metadata(Self, String, String) -> Self
+
+pub(all) struct BenchmarkRunner {
+  name : String
+} derive(Eq, @debug.Debug)
+pub fn BenchmarkRunner::name(Self) -> String
+pub fn BenchmarkRunner::new(name~ : String) -> Self
+pub fn BenchmarkRunner::run(BenchmarkFixture) -> BenchmarkSummary
+
+pub(all) struct BenchmarkSummary {
+  fixture_name : String
+  fixture_version : String
+  case_count : Int
+  passed_cases : Int
+  failed_cases : Int
+  operation_count : Int
+  results_list : Array[BenchmarkCaseResult]
+  caller_ticks : Int?
+} derive(Eq, @debug.Debug)
+pub fn BenchmarkSummary::accuracy_basis_points(Self) -> Int
+pub fn BenchmarkSummary::all_passed(Self) -> Bool
+pub fn BenchmarkSummary::case(Self, String) -> BenchmarkCaseResult?
+pub fn BenchmarkSummary::failure_ids(Self) -> Array[String]
+pub fn BenchmarkSummary::fixture_label(Self) -> String
+pub fn BenchmarkSummary::has_machine_timing(Self) -> Bool
+pub fn BenchmarkSummary::message(Self) -> String
+pub fn BenchmarkSummary::operation_density(Self) -> Int
+pub fn BenchmarkSummary::render(Self) -> String
+pub fn BenchmarkSummary::results(Self) -> Array[BenchmarkCaseResult]
+pub fn BenchmarkSummary::status_counts(Self, String) -> Int
+pub fn BenchmarkSummary::throughput(Self) -> Int
+pub fn BenchmarkSummary::with_caller_ticks(Self, Int) -> Self
+
+// Type aliases
+
+// Traits

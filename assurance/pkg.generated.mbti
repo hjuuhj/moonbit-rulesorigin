@@ -1,0 +1,128 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hjuuhj/moonbit-rulesorigin/assurance"
+
+import {
+  "hjuuhj/moonbit-rulesorigin/core",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+pub(all) suberror DeclarationError {
+  DuplicateId(String)
+  InvalidPeriod(String, String)
+  InvalidConfidence(Int)
+  EmptySupplier(String)
+  EmptyMaterial(String)
+  InvalidDate(String)
+  EmptyIdentifier(String)
+} derive(Eq, @debug.Debug)
+
+// Types and methods
+pub(all) struct DeclarationConflict {
+  material_id : String
+  left_id : String
+  right_id : String
+  left_origin : @core.OriginStatus
+  right_origin : @core.OriginStatus
+  message : String
+} derive(Eq, @debug.Debug)
+pub fn DeclarationConflict::new(material_id~ : String, left~ : DeclarationRecord, right~ : DeclarationRecord) -> Self
+
+pub(all) struct DeclarationIssue {
+  kind : DeclarationIssueKind
+  severity : IssueSeverity
+  declaration_id : String
+  material_id : String
+  message : String
+} derive(Eq, @debug.Debug)
+pub fn DeclarationIssue::new(kind~ : DeclarationIssueKind, severity~ : IssueSeverity, declaration_id~ : String, material_id~ : String, message~ : String) -> Self
+
+pub(all) enum DeclarationIssueKind {
+  MissingEvidence
+  Expired
+  Conflict
+  LowConfidence
+  SupplierMismatch
+  MaterialMismatch
+} derive(Eq, @debug.Debug)
+
+pub(all) struct DeclarationLedger {
+  audit_date : String
+  mut records : Array[DeclarationRecord]
+}
+pub fn DeclarationLedger::active_for(Self, material_id~ : String, date~ : String) -> Array[DeclarationRecord]
+pub fn DeclarationLedger::active_for_supplier(Self, supplier~ : String, date~ : String) -> Array[DeclarationRecord]
+pub fn DeclarationLedger::add(Self, DeclarationRecord) -> Unit raise DeclarationError
+pub fn DeclarationLedger::all(Self) -> Array[DeclarationRecord]
+pub fn DeclarationLedger::all_issues(Self, date~ : String) -> Array[DeclarationIssue]
+pub fn DeclarationLedger::audit_date(Self) -> String
+pub fn DeclarationLedger::best_for(Self, material_id~ : String, date~ : String) -> DeclarationRecord?
+pub fn DeclarationLedger::conflicted_materials(Self, date~ : String) -> Array[String]
+pub fn DeclarationLedger::conflicts_for(Self, material_id~ : String, date~ : String) -> Array[DeclarationConflict]
+pub fn DeclarationLedger::consistent_for(Self, material_id~ : String, date~ : String) -> Bool
+pub fn DeclarationLedger::count(Self) -> Int
+pub fn DeclarationLedger::coverage_for(Self, material_id~ : String, date~ : String) -> Bool
+pub fn DeclarationLedger::evidence_ids_for(Self, material_id~ : String, date~ : String) -> Array[String]
+pub fn DeclarationLedger::expired(Self, date~ : String) -> Array[DeclarationRecord]
+pub fn DeclarationLedger::find(Self, String) -> DeclarationRecord?
+pub fn DeclarationLedger::has_non_originating(Self, material_id~ : String, date~ : String) -> Bool
+pub fn DeclarationLedger::has_originating(Self, material_id~ : String, date~ : String) -> Bool
+pub fn DeclarationLedger::issues_for(Self, material_id~ : String, date~ : String) -> Array[DeclarationIssue]
+pub fn DeclarationLedger::low_confidence(Self, material_id~ : String, date~ : String, minimum~ : Int) -> Array[DeclarationRecord]
+pub fn DeclarationLedger::materials(Self) -> Array[String]
+pub fn DeclarationLedger::missing_evidence(Self, material_id~ : String, date~ : String) -> Array[DeclarationRecord]
+pub fn DeclarationLedger::needs_review(Self, date~ : String) -> Array[String]
+pub fn DeclarationLedger::new(audit_date~ : String) -> Self
+pub fn DeclarationLedger::origin_status(Self, material_id~ : String, date~ : String) -> @core.OriginStatus
+pub fn DeclarationLedger::originating_materials(Self, date~ : String) -> Array[String]
+pub fn DeclarationLedger::ready_materials(Self, date~ : String) -> Array[String]
+pub fn DeclarationLedger::records_for_supplier_and_material(Self, supplier~ : String, material_id~ : String) -> Array[DeclarationRecord]
+pub fn DeclarationLedger::regions_for(Self, material_id~ : String, date~ : String) -> Array[String]
+pub fn DeclarationLedger::remove(Self, String) -> Bool
+pub fn DeclarationLedger::replace(Self, DeclarationRecord) -> Bool
+pub fn DeclarationLedger::summary(Self, date~ : String) -> DeclarationSummary
+pub fn DeclarationLedger::suppliers(Self) -> Array[String]
+pub fn DeclarationLedger::unknown_materials(Self, date~ : String) -> Array[String]
+
+pub(all) struct DeclarationRecord {
+  id : String
+  supplier : String
+  material_id : String
+  origin : @core.OriginStatus
+  region : String
+  valid_from : String
+  valid_until : String?
+  evidence_ids : Array[String]
+  confidence : Int
+  note : String
+} derive(Eq, @debug.Debug)
+pub fn DeclarationRecord::has_evidence(Self) -> Bool
+pub fn DeclarationRecord::is_active(Self, String) -> Bool
+pub fn DeclarationRecord::is_high_confidence(Self) -> Bool
+pub fn DeclarationRecord::new(id~ : String, supplier~ : String, material_id~ : String, origin~ : @core.OriginStatus, region~ : String, valid_from~ : String, valid_until? : String?, evidence_ids? : Array[String], confidence~ : Int, note? : String) -> Self raise DeclarationError
+
+pub(all) struct DeclarationSummary {
+  mut total : Int
+  mut active : Int
+  mut expired : Int
+  mut with_evidence : Int
+  mut without_evidence : Int
+  mut conflicts : Int
+  mut low_confidence : Int
+} derive(Eq, @debug.Debug)
+pub fn DeclarationSummary::empty() -> Self
+pub fn DeclarationSummary::is_ready(Self) -> Bool
+pub fn DeclarationSummary::message(Self) -> String
+pub fn DeclarationSummary::quality_score(Self) -> Int
+
+pub(all) enum IssueSeverity {
+  Info
+  Warning
+  Error
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits
