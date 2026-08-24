@@ -26,7 +26,7 @@ pub fn BenchmarkFixture::validation_issues(
 }
 
 ///|
-pub fn BenchmarkFixture::is_acceptance_ready(self : BenchmarkFixture) -> Bool {
+pub fn BenchmarkFixture::has_validated_cases(self : BenchmarkFixture) -> Bool {
   self.valid() && self.validation_issues().length() == 0
 }
 

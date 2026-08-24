@@ -228,5 +228,5 @@ pub fn evaluate_document(
 
 ///|
 pub fn DecisionOutput::to_json_string(self : DecisionOutput) -> String {
-  self.to_json().stringify()
+  ToJson::to_json(self).stringify()
 }

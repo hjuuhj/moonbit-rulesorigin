@@ -51,7 +51,7 @@ pub fn BenchmarkSummary::reproducible(self : BenchmarkSummary) -> Bool {
 }
 
 ///|
-pub fn BenchmarkSummary::acceptance_message(self : BenchmarkSummary) -> String {
+pub fn BenchmarkSummary::quality_message(self : BenchmarkSummary) -> String {
   if self.failed_cases == 0 && self.reproducible() {
     "fixture expectations and deterministic counters are valid"
   } else {

@@ -147,7 +147,7 @@ pub fn BenchmarkSummary::report(self : BenchmarkSummary) -> BenchmarkReport {
   } else {
     self.passed_cases * 100 / self.case_count
   }
-  let status = self.acceptance_status()
+  let status = self.quality_status()
   {
     fixture_name: self.fixture_name,
     fixture_version: self.fixture_version,

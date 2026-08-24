@@ -21,7 +21,7 @@ MoonBit 原产地与供应链累积判定引擎。它把商品、材料、供应
 - 审计报告：规则级条目、证据引用、缺失动作和稳定文本报告。
 - 固定 benchmark：多层 BOM、RVC 临界值、声明冲突和采购候选数据集。
 
-CLI 参数、退出码和 shell 适配说明见 [`docs/api/cli-contract.md`](docs/api/cli-contract.md)。固定数据集和操作计数说明见 [`docs/benchmarks/acceptance-fixtures.md`](docs/benchmarks/acceptance-fixtures.md)。
+CLI 参数、退出码和 shell 适配说明见 [`docs/api/cli-contract.md`](docs/api/cli-contract.md)。固定数据集和操作计数说明见 [`docs/benchmarks/verification-fixtures.md`](docs/benchmarks/verification-fixtures.md)。
 
 ## Quick start
 

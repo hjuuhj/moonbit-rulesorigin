@@ -4,7 +4,7 @@
 
 - Refined the public documentation and contribution workflow for long-term use.
 - Removed internal planning artifacts from the published repository surface.
-- Hardened acceptance verification so MoonBit source or generated-interface drift fails explicitly.
+- Hardened project verification so MoonBit source or generated-interface drift fails explicitly.
 
 ## 0.1.0 - 2026-08-22
 

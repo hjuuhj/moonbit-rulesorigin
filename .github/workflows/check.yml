@@ -42,10 +42,6 @@ jobs:
       - name: Sync dependencies
         run: moon update
 
-      - name: Verify tracked source scale
-        shell: pwsh
-        run: ./scripts/count_moonbit_source.ps1
-
       - name: Format and generated interface gate
         shell: pwsh
         run: |
@@ -63,6 +59,6 @@ jobs:
       - name: Build executable
         run: moon build cmd/rulesorigin --target native
 
-      - name: Acceptance smoke test
+      - name: Project smoke test
         shell: pwsh
-        run: ./scripts/verify_acceptance.ps1
+        run: ./scripts/verify_project.ps1

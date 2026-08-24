@@ -69,8 +69,8 @@ pub fn BenchmarkFixture::conflict_declarations() -> Self
 pub fn BenchmarkFixture::deep_bom() -> Self
 pub fn BenchmarkFixture::expected_operations(Self) -> Int
 pub fn BenchmarkFixture::has_case(Self, String) -> Bool
+pub fn BenchmarkFixture::has_validated_cases(Self) -> Bool
 pub fn BenchmarkFixture::ids(Self) -> Array[String]
-pub fn BenchmarkFixture::is_acceptance_ready(Self) -> Bool
 pub fn BenchmarkFixture::metadata(Self) -> Array[(String, String)]
 pub fn BenchmarkFixture::name(Self) -> String
 pub fn BenchmarkFixture::new(name~ : String, version~ : String, cases~ : Array[BenchmarkCase], metadata? : Array[(String, String)]) -> Self
@@ -129,9 +129,6 @@ pub(all) struct BenchmarkSummary {
   results_list : Array[BenchmarkCaseResult]
   caller_ticks : Int?
 } derive(Eq, @debug.Debug)
-pub fn BenchmarkSummary::acceptance_lines(Self) -> Array[String]
-pub fn BenchmarkSummary::acceptance_message(Self) -> String
-pub fn BenchmarkSummary::acceptance_status(Self) -> String
 pub fn BenchmarkSummary::accuracy_basis_points(Self) -> Int
 pub fn BenchmarkSummary::all_passed(Self) -> Bool
 pub fn BenchmarkSummary::case(Self, String) -> BenchmarkCaseResult?
@@ -148,6 +145,9 @@ pub fn BenchmarkSummary::operation_delta(Self, BenchmarkFixture) -> Int
 pub fn BenchmarkSummary::operation_density(Self) -> Int
 pub fn BenchmarkSummary::operation_mismatch_count(Self) -> Int
 pub fn BenchmarkSummary::operation_per_node(Self, Int) -> Int
+pub fn BenchmarkSummary::quality_lines(Self) -> Array[String]
+pub fn BenchmarkSummary::quality_message(Self) -> String
+pub fn BenchmarkSummary::quality_status(Self) -> String
 pub fn BenchmarkSummary::regression_rate(Self) -> Int
 pub fn BenchmarkSummary::render(Self) -> String
 pub fn BenchmarkSummary::replay_lines(Self) -> Array[String]

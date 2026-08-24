@@ -1,4 +1,4 @@
-# Acceptance fixtures
+# Verification fixtures
 
 `benchmarks` 包提供固定、可读、离线的业务数据集，用于验证规则引擎的结果和操作规模：
 

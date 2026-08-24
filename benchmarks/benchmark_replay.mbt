@@ -134,7 +134,7 @@ pub fn BenchmarkSummary::replay_lines(self : BenchmarkSummary) -> Array[String] 
 }
 
 ///|
-pub fn BenchmarkSummary::acceptance_status(self : BenchmarkSummary) -> String {
+pub fn BenchmarkSummary::quality_status(self : BenchmarkSummary) -> String {
   if self.failed_cases > 0 {
     "failed-cases"
   } else if self.operation_count == 0 && self.case_count > 0 {
@@ -145,11 +145,11 @@ pub fn BenchmarkSummary::acceptance_status(self : BenchmarkSummary) -> String {
 }
 
 ///|
-pub fn BenchmarkSummary::acceptance_lines(
+pub fn BenchmarkSummary::quality_lines(
   self : BenchmarkSummary,
 ) -> Array[String] {
   let result : Array[String] = []
-  result.push("status=" + self.acceptance_status())
+  result.push("status=" + self.quality_status())
   result.push("cases=" + self.case_count.to_string())
   result.push("passed=" + self.passed_cases.to_string())
   result.push("failed=" + self.failed_cases.to_string())

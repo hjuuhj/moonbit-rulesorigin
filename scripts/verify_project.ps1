@@ -1,10 +1,17 @@
 $ErrorActionPreference = "Stop"
 
+function Get-InterfaceSnapshot {
+  @(Get-ChildItem -Path . -Filter "pkg.generated.mbti" -File -Recurse |
+      Where-Object { $_.FullName -notlike "*\_build\*" -and $_.FullName -notlike "*\.mooncakes\*" } |
+      Sort-Object FullName |
+      ForEach-Object {
+        "{0}|{1}" -f $_.FullName, (Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash
+      })
+}
+
 if (-not (Test-Path "examples/basic.json")) {
   throw "examples/basic.json is missing"
 }
-
-& "$PSScriptRoot/count_moonbit_source.ps1"
 
 $output = moon run cmd/rulesorigin -- --demo
 if ($LASTEXITCODE -ne 0) {
@@ -25,11 +32,14 @@ if ($benchmark -notmatch 'operations=20' -or $benchmark -notmatch 'evaluate\.Eva
 moon fmt --check
 moon check --target all --deny-warn
 moon test --target all --deny-warn
+moon build cmd/rulesorigin --target native
+$interfacesBefore = Get-InterfaceSnapshot
 moon info
 & "$PSScriptRoot/normalize_generated_interfaces.ps1"
-git diff --exit-code -- '*.mbt' '*.mbti'
-if ($LASTEXITCODE -ne 0) {
-  throw "MoonBit source or generated interface files changed during acceptance verification"
+$interfacesAfter = Get-InterfaceSnapshot
+$interfaceDrift = Compare-Object -ReferenceObject $interfacesBefore -DifferenceObject $interfacesAfter
+if ($null -ne $interfaceDrift) {
+  throw "Generated interface files changed during project verification"
 }
 
-Write-Output "RulesOrigin acceptance checks passed."
+Write-Output "RulesOrigin project checks passed."

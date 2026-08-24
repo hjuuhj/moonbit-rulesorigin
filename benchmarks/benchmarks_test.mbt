@@ -1,5 +1,5 @@
 ///|
-test "benchmark fixtures are deterministic and cover acceptance statuses" {
+test "benchmark fixtures are deterministic and cover quality statuses" {
   let small = @benchmarks.BenchmarkFixture::small()
   let deep = @benchmarks.BenchmarkFixture::deep_bom()
   let boundary = @benchmarks.BenchmarkFixture::boundary_rvc()
