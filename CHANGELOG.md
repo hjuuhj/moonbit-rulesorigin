@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 - 2026-08-24
+
+- Documented the MoonBit 0.10.9 toolchain used by the current verification workflow.
+
 ## 0.1.2 - 2026-08-24
 
 - Refined public verification names and simplified CI around executable, test, and interface checks.

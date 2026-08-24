@@ -25,7 +25,7 @@ CLI 参数、退出码和 shell 适配说明见 [`docs/api/cli-contract.md`](doc
 
 ## Quick start
 
-需要最新版 MoonBit 工具链。CI 会打印实际安装的版本；当前验证使用 `moon 0.1.20260814` / `moonc v0.10.8+8606a5800`，其他环境应以各自的 CI 输出为准。
+需要最新版 MoonBit 工具链。CI 会打印实际安装的版本；当前验证使用 `moon 0.1.20260819` / `moonc v0.10.9+6e6c44045`，其他环境应以各自的 CI 输出为准。
 
 ```bash
 moon check --target all --deny-warn
