@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 - 2026-08-24
+
+- Refined public verification names and simplified CI around executable, test, and interface checks.
+- Added cross-platform project smoke verification with generated-interface drift checks.
+- Updated the codec boundary for MoonBit 0.10.9 compatibility.
+
 ## 0.1.1 - 2026-08-22
 
 - Refined the public documentation and contribution workflow for long-term use.
@@ -18,4 +24,4 @@
 - Added procurement substitution scenarios, region constraints, RVC recomputation, and sensitivity ranking.
 - Added explainable audit trails with evidence references, missing actions, summaries, and stable text rendering.
 - Added evaluator-backed benchmark fixtures for multi-level BOMs, RVC boundaries, declaration conflicts, and procurement options.
-- Added cross-platform CI, generated-interface checks, native build verification, and reproducible source-scale tooling.
+- Added cross-platform CI, generated-interface checks, native build verification, and reproducible fixture tooling.
